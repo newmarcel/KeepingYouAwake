@@ -22,6 +22,7 @@
     <body>
       <trans-unit id="(Default)" xml:space="preserve">
         <source>(Default)</source>
+        <target state="translated">(デフォルト)</target>
         <note>(Default)</note>
       </trans-unit>
       <trans-unit id="Activate for Duration" xml:space="preserve">
@@ -31,22 +32,27 @@
       </trans-unit>
       <trans-unit id="Activate when an external display is connected" xml:space="preserve">
         <source>Activate when an external display is connected</source>
+        <target state="translated">外部ディスプレイを接続した時に有効化する</target>
         <note>Activate when an external display is connected</note>
       </trans-unit>
       <trans-unit id="Afterwards your Mac will automatically go to sleep again when unused." xml:space="preserve">
         <source>Afterwards your Mac will automatically go to sleep again when unused.</source>
+        <target state="translated">この後、使用していない時に Mac は自動的に再スリープ状態になります。</target>
         <note>Afterwards your Mac will automatically go to sleep again when unused.</note>
       </trans-unit>
       <trans-unit id="Allow the display to sleep" xml:space="preserve">
         <source>Allow the display to sleep</source>
+        <target state="translated">ディスプレイをスリープ状態にする</target>
         <note>Allow the display to sleep</note>
       </trans-unit>
       <trans-unit id="Allowing Sleep" xml:space="preserve">
         <source>Allowing Sleep</source>
+        <target state="translated">スリープを許可する</target>
         <note>Allowing Sleep</note>
       </trans-unit>
       <trans-unit id="Cancel" xml:space="preserve">
         <source>Cancel</source>
+        <target state="translated">キャンセル</target>
         <note>Cancel</note>
       </trans-unit>
       <trans-unit id="Click to allow sleep&#10;Right click to show menu" xml:space="preserve">
@@ -65,14 +71,17 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="Deactivate when switched to another user account" xml:space="preserve">
         <source>Deactivate when switched to another user account</source>
+        <target state="translated">別のユーザーアカウントに切り替えた時に無効化する</target>
         <note>Deactivate when switched to another user account</note>
       </trans-unit>
       <trans-unit id="Default" xml:space="preserve">
         <source>Default</source>
+        <target state="translated">デフォルト</target>
         <note>Default</note>
       </trans-unit>
       <trans-unit id="Do you really want to reset the activation durations to the default values?" xml:space="preserve">
         <source>Do you really want to reset the activation durations to the default values?</source>
+        <target state="translated">本当に時間リスト全体をデフォルトにリセットしてよろしいですか?</target>
         <note>Do you really want to reset the activation durations to the default values?</note>
       </trans-unit>
       <trans-unit id="Indefinitely" xml:space="preserve">
@@ -82,14 +91,17 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="OK" xml:space="preserve">
         <source>OK</source>
+        <target state="translated">OK</target>
         <note>OK</note>
       </trans-unit>
       <trans-unit id="Preventing Sleep" xml:space="preserve">
         <source>Preventing Sleep</source>
+        <target state="translated">スリープモードは無効化されています。</target>
         <note>Preventing Sleep</note>
       </trans-unit>
       <trans-unit id="Preventing Sleep for %@" xml:space="preserve">
         <source>Preventing Sleep for %@</source>
+        <target state="translated">%@ 用のスリープモードは無効化されています。</target>
         <note>Preventing Sleep for %@</note>
       </trans-unit>
       <trans-unit id="Quit" xml:space="preserve">
@@ -99,14 +111,17 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="Quit when activation duration is over" xml:space="preserve">
         <source>Quit when activation duration is over</source>
+        <target state="translated">アクティブ時間が終了した時にアプリを終了する</target>
         <note>Quit when activation duration is over</note>
       </trans-unit>
       <trans-unit id="Reset Activation Durations" xml:space="preserve">
         <source>Reset Activation Durations</source>
+        <target state="translated">アクティブ時間のリセット</target>
         <note>Reset Activation Durations</note>
       </trans-unit>
       <trans-unit id="Set Default: %@" xml:space="preserve">
         <source>Set Default: %@</source>
+        <target state="translated">デフォルトに設定: %@</target>
         <note>Set Default: %@</note>
       </trans-unit>
       <trans-unit id="Settings…" xml:space="preserve">
@@ -116,10 +131,12 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="The entered duration is invalid. Please try again." xml:space="preserve">
         <source>The entered duration is invalid. Please try again.</source>
+        <target state="translated">入力された時間が無効です。もう一度お試しください。</target>
         <note>The entered duration is invalid. Please try again.</note>
       </trans-unit>
       <trans-unit id="This duration has already been added." xml:space="preserve">
         <source>This duration has already been added.</source>
+        <target state="translated">この時間はすでに追加されています。</target>
         <note>This duration has already been added.</note>
       </trans-unit>
       <trans-unit id="Version" xml:space="preserve">
@@ -129,10 +146,12 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="You can still manually enable sleep mode for your Mac." xml:space="preserve">
         <source>You can still manually enable sleep mode for your Mac.</source>
+        <target state="translated">Mac のスリープモードは、まだ手動で有効にできます。</target>
         <note>You can still manually enable sleep mode for your Mac.</note>
       </trans-unit>
       <trans-unit id="Your Mac will automatically go to sleep when unused." xml:space="preserve">
         <source>Your Mac will automatically go to sleep when unused.</source>
+        <target state="translated">お使いの Mac は使用されていない時に自動的にスリープします。</target>
         <note>Your Mac will automatically go to sleep when unused.</note>
       </trans-unit>
     </body>
@@ -175,6 +194,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="SHH-RQ-HPH.title" xml:space="preserve">
         <source>Low Power Mode can be enabled on supported Macs in System Settings › Battery.</source>
+        <target state="translated">低電力モードは対応する Mac でシステム設定のバッテリー項目から有効化できます。</target>
         <note>Class = "NSTextFieldCell"; title = "Low Power Mode can be enabled on supported Macs in System Settings › Battery."; ObjectID = "SHH-RQ-HPH";</note>
       </trans-unit>
       <trans-unit id="aXx-hk-9R9.title" xml:space="preserve">
@@ -194,6 +214,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="mcf-JV-nyg.title" xml:space="preserve">
         <source>Deactivate when Low Power Mode is enabled</source>
+        <target state="translated">低電力モードが有効な場合は無効にする</target>
         <note>Class = "NSButtonCell"; title = "Deactivate when Low Power Mode is enabled"; ObjectID = "mcf-JV-nyg";</note>
       </trans-unit>
       <trans-unit id="ovF-0F-TMc.title" xml:space="preserve">
@@ -215,7 +236,7 @@ Right click to show menu</source>
     <body>
       <trans-unit id="5bs-m4-hy9.title" xml:space="preserve">
         <source>Hours</source>
-        <target state="translated">時</target>
+        <target state="translated">時間</target>
         <note>Class = "NSTextFieldCell"; title = "Hours"; ObjectID = "5bs-m4-hy9";</note>
       </trans-unit>
       <trans-unit id="59l-n2-tD5.title" xml:space="preserve">
@@ -225,7 +246,6 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="kYn-pW-tq6.title" xml:space="preserve">
         <source>Warning Label</source>
-        <target state="translated">Warning Label</target>
         <note>Class = "NSTextFieldCell"; title = "Warning Label"; ObjectID = "kYn-pW-tq6"; Note = "Do not localize";</note>
       </trans-unit>
       <trans-unit id="oi9-AP-ag4.title" xml:space="preserve">
@@ -331,7 +351,7 @@ Right click to show menu</source>
     <body>
       <trans-unit id="About" xml:space="preserve">
         <source>About</source>
-        <target state="translated">About</target>
+        <target state="translated">アプリについて</target>
         <note/>
       </trans-unit>
       <trans-unit id="Activation Duration" xml:space="preserve">
