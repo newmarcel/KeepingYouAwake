@@ -37,7 +37,7 @@
       </trans-unit>
       <trans-unit id="Afterwards your Mac will automatically go to sleep again when unused." xml:space="preserve">
         <source>Afterwards your Mac will automatically go to sleep again when unused.</source>
-        <target state="translated">この後、使用していない時に Mac は自動的に再スリープ状態になります。</target>
+        <target state="translated">Mac は今後使用していない時に自動で再度スリープ状態になります。</target>
         <note>Afterwards your Mac will automatically go to sleep again when unused.</note>
       </trans-unit>
       <trans-unit id="Allow the display to sleep" xml:space="preserve">
@@ -146,7 +146,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="You can still manually enable sleep mode for your Mac." xml:space="preserve">
         <source>You can still manually enable sleep mode for your Mac.</source>
-        <target state="translated">Mac のスリープモードは、まだ手動で有効にできます。</target>
+        <target state="translated">Mac のスリープモードは手動でも有効にできます。</target>
         <note>You can still manually enable sleep mode for your Mac.</note>
       </trans-unit>
       <trans-unit id="Your Mac will automatically go to sleep when unused." xml:space="preserve">
@@ -314,7 +314,7 @@ Right click to show menu</source>
     <body>
       <trans-unit id="7QN-oX-fJU.title" xml:space="preserve">
         <source>Immediately starts preventing sleep when launched.</source>
-        <target state="translated">起動時にすぐにスリープを停止する</target>
+        <target state="translated">起動時にすぐにスリープを無効化する</target>
         <note>Class = "NSTextFieldCell"; title = "Immediately starts preventing sleep when launched."; ObjectID = "7QN-oX-fJU";</note>
       </trans-unit>
       <trans-unit id="7dk-Tj-9aG.title" xml:space="preserve">
