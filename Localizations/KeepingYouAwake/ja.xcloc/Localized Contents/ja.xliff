@@ -37,7 +37,7 @@
       </trans-unit>
       <trans-unit id="Afterwards your Mac will automatically go to sleep again when unused." xml:space="preserve">
         <source>Afterwards your Mac will automatically go to sleep again when unused.</source>
-        <target state="translated">Mac は今後使用していない時に自動で再度スリープになります。</target>
+        <target state="translated">その後使用していない状態が続くと Mac は再び自動的にスリープになります。</target>
         <note>Afterwards your Mac will automatically go to sleep again when unused.</note>
       </trans-unit>
       <trans-unit id="Allow the display to sleep" xml:space="preserve">
@@ -101,7 +101,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="Preventing Sleep for %@" xml:space="preserve">
         <source>Preventing Sleep for %@</source>
-        <target state="translated">%@ 用のスリープモードは無効化されています。</target>
+        <target state="translated">%@ 間、スリープモードは無効化されています</target>
         <note>Preventing Sleep for %@</note>
       </trans-unit>
       <trans-unit id="Quit" xml:space="preserve">
