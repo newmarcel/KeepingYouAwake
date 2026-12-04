@@ -37,7 +37,7 @@
       </trans-unit>
       <trans-unit id="Afterwards your Mac will automatically go to sleep again when unused." xml:space="preserve">
         <source>Afterwards your Mac will automatically go to sleep again when unused.</source>
-        <target state="translated">Mac は今後使用していない時に自動で再度スリープ状態になります。</target>
+        <target state="translated">Mac は今後使用していない時に自動で再度スリープになります。</target>
         <note>Afterwards your Mac will automatically go to sleep again when unused.</note>
       </trans-unit>
       <trans-unit id="Allow the display to sleep" xml:space="preserve">
@@ -172,7 +172,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="xdm-wP-gM6.title" xml:space="preserve">
         <source>Only change these advanced settings if you know what you are doing. Most of these settings require an app restart.</source>
-        <target state="translated">これらの高度な設定は動作内容を理解した上で変更してください。設定を変更した場合アプリの再起動が必要です</target>
+        <target state="translated">これらの高度設定は動作内容を理解した上で変更してください。設定を変更した場合アプリの再起動が必要です。</target>
         <note>Class = "NSTextFieldCell"; title = "Only change these advanced settings if you know what you are doing. Most of these settings require an app restart."; ObjectID = "xdm-wP-gM6";</note>
       </trans-unit>
     </body>
@@ -194,7 +194,7 @@ Right click to show menu</source>
       </trans-unit>
       <trans-unit id="SHH-RQ-HPH.title" xml:space="preserve">
         <source>Low Power Mode can be enabled on supported Macs in System Settings › Battery.</source>
-        <target state="translated">低電力モードは対応する Mac でシステム設定のバッテリー項目から有効化できます。</target>
+        <target state="translated">Mac が対応している場合、低電力モードはシステム設定のバッテリー項目から有効化できます。</target>
         <note>Class = "NSTextFieldCell"; title = "Low Power Mode can be enabled on supported Macs in System Settings › Battery."; ObjectID = "SHH-RQ-HPH";</note>
       </trans-unit>
       <trans-unit id="aXx-hk-9R9.title" xml:space="preserve">
