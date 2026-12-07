@@ -83,8 +83,8 @@
     alert.alertStyle = NSAlertStyleWarning;
     alert.messageText = KYA_L10N_LID_CLOSED_CONSENT_TITLE;
     alert.informativeText = KYA_L10N_LID_CLOSED_CONSENT_MESSAGE;
-    Auto continueButton = [alert addButtonWithTitle:KYA_L10N_CONTINUE];
-    continueButton.tag = NSModalResponseOK;
+    Auto turnOnButton = [alert addButtonWithTitle:KYA_L10N_TURN_ON];
+    turnOnButton.tag = NSModalResponseOK;
     [alert addButtonWithTitle:KYA_L10N_CANCEL];
 
     AutoWeak weakSelf = self;

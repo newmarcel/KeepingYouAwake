@@ -49,8 +49,7 @@ NSString * const KYAActivationUserNotificationIdentifier = @"KYAActivationIdenti
         }
         else
         {
-            [self setLocalizedTitleWithKey:KYA_L10N_ALLOWING_SLEEP_TITLE arguments:nil];
-            [self setLocalizedBodyTextWithKey:KYA_L10N_ALLOWING_SLEEP_BODY_TEXT arguments:nil];
+            [self setLocalizedTitleWithKey:KYA_L10N_ACTIVATION_ENDED_TITLE arguments:nil];
         }
     }
     return self;

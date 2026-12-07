@@ -7,7 +7,7 @@
 //
 
 #import <KYASleepWakeTimer/KYASleepWakeTimer.h>
-#import <KYASleepWakeTimer/KYALidSession.h>
+#import "KYALidSession.h"
 #import <KYACommon/KYACommon.h>
 #import "KYALidClosedService+Private.h"
 

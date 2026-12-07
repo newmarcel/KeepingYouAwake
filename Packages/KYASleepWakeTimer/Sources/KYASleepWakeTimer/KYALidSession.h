@@ -45,10 +45,8 @@ typedef void (^KYALidSessionEventHandler)(KYALidSession *session, KYALidSessionE
 - (instancetype)initWithConnectionFactory:(KYALidSessionConnectionFactory)connectionFactory
                              eventHandler:(KYALidSessionEventHandler)eventHandler NS_DESIGNATED_INITIALIZER;
 
-/// How long connecting, acquiring and releasing may each take before the
-/// session fails (or reports a failed release). Defaults to 10 seconds; read
-/// when each step starts.
-@property (nonatomic) NSTimeInterval replyTimeout;
+/// Schedules a reply deadline on the main queue.
+- (void)scheduleReplyTimeout:(dispatch_block_t)timeout;
 
 /// Connects and asks the service for the lease.
 - (void)acquire;

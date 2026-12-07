@@ -5,7 +5,7 @@
 
 #import <XCTest/XCTest.h>
 #import <KYACommon/KYACommon.h>
-#import <KYASleepWakeTimer/KYALidSession.h>
+#import "../../Sources/KYASleepWakeTimer/KYALidSession.h"
 #import <KYASleepWakeTimer/KYALidSessionProtocol.h>
 #import <KYASleepWakeTimer/KYALidClosedService.h>
 #import <errno.h>
@@ -67,6 +67,17 @@
 
 @end
 
+@interface KYATestLidSession : KYALidSession
+@property (copy, nonatomic) dispatch_block_t replyDeadline;
+@end
+
+@implementation KYATestLidSession
+- (void)scheduleReplyTimeout:(dispatch_block_t)timeout
+{
+    self.replyDeadline = timeout;
+}
+@end
+
 @interface KYALidSessionTests : XCTestCase
 @property (nonatomic) KYAFakeLidService *service;
 @property (nonatomic) NSMutableArray<NSNumber *> *events;
@@ -93,10 +104,10 @@
     [super tearDown];
 }
 
-- (KYALidSession *)makeSession
+- (KYATestLidSession *)makeSession
 {
     Auto endpoint = self.service.listener.endpoint;
-    return [[KYALidSession alloc] initWithConnectionFactory:^NSXPCConnection *(NSError **error) {
+    return [[KYATestLidSession alloc] initWithConnectionFactory:^NSXPCConnection *(NSError **error) {
         return [[NSXPCConnection alloc] initWithListenerEndpoint:endpoint];
     } eventHandler:^(KYALidSession *session, KYALidSessionEvent event, NSError *error) {
         XCTAssertTrue(NSThread.isMainThread);
@@ -199,15 +210,29 @@
     XCTAssertEqualObjects(self.events, @[@(KYALidSessionEventReleased)]);
 }
 
+- (void)testDeadlineBeforeApprovalIsKnownDoesNotReportAnUnreachableApprovedService
+{
+    Auto session = [self makeSession];
+    [session acquire];
+    // The factory's result cannot reach the main queue before this deadline.
+    session.replyDeadline();
+
+    XCTAssertEqualObjects(self.events, @[@(KYALidSessionEventFailed)]);
+    XCTAssertEqualObjects(self.lastError.domain, KYALidClosedErrorDomain);
+    XCTAssertEqual(self.lastError.code, KYALidClosedErrorStatusUnavailable);
+    NSError *underlyingError = self.lastError.userInfo[NSUnderlyingErrorKey];
+    XCTAssertEqual(underlyingError.code, (NSInteger)ETIMEDOUT);
+}
+
 - (void)testUnansweredAcquireTimesOutWithoutClaimingProtection
 {
     self.service.defersAcquireReply = YES;
+    self.service.acquireReceived = [self expectationWithDescription:@"Acquire received"];
 
     Auto session = [self makeSession];
-    session.replyTimeout = 0.2;
-    Auto failed = [self expectEvent:KYALidSessionEventFailed];
     [session acquire];
-    [self waitForExpectations:@[failed] timeout:5.0];
+    [self waitForExpectations:@[self.service.acquireReceived] timeout:5.0];
+    session.replyDeadline();
 
     XCTAssertEqualObjects(self.events, @[@(KYALidSessionEventFailed)]);
     XCTAssertEqual(self.lastError.code, KYALidClosedErrorAcquireFailed);
@@ -218,16 +243,16 @@
 - (void)testUnansweredReleaseTimesOutAsFailedRelease
 {
     self.service.defersReleaseReply = YES;
+    self.service.releaseReceived = [self expectationWithDescription:@"Release received"];
 
     Auto session = [self makeSession];
     Auto acquired = [self expectEvent:KYALidSessionEventAcquired];
     [session acquire];
     [self waitForExpectations:@[acquired] timeout:5.0];
 
-    session.replyTimeout = 0.2;
-    Auto releaseFailed = [self expectEvent:KYALidSessionEventReleaseFailed];
     [session releaseLease];
-    [self waitForExpectations:@[releaseFailed] timeout:5.0];
+    [self waitForExpectations:@[self.service.releaseReceived] timeout:5.0];
+    session.replyDeadline();
 
     XCTAssertEqualObjects(self.events, (@[@(KYALidSessionEventAcquired), @(KYALidSessionEventReleaseFailed)]));
     XCTAssertEqual(self.lastError.code, KYALidClosedErrorReleaseFailed);

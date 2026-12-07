@@ -10,7 +10,6 @@
 #import <KYAApplicationSupport/KYAApplicationSupport.h>
 #import <KYACommon/KYAExport.h>
 #import <KYASleepWakeTimer/KYALidClosedService.h>
-#import <KYASleepWakeTimer/KYALidSession.h>
 #import <KYASleepWakeTimer/KYALidSessionProtocol.h>
 
 NS_ASSUME_NONNULL_BEGIN

@@ -414,9 +414,9 @@ static int KYAFullSync(NSString *path)
     return YES;
 }
 
-- (BOOL)syncDirectoryWithError:(NSError **)error
+- (BOOL)syncDirectoryAtPath:(NSString *)path error:(NSError **)error
 {
-    int errorNumber = KYAFullSync(_directoryPath);
+    int errorNumber = KYAFullSync(path);
     if(errorNumber != 0)
     {
         return KYALidFail(error, [self errorWithDescription:@"Could not save the restore journal folder." errorNumber:errorNumber]);
@@ -442,6 +442,11 @@ static int KYAFullSync(NSString *path)
     {
         if(errno == ENOENT)
         {
+            // A previous unlink may be visible but not yet durable.
+            if(![self syncDirectoryAtPath:_directoryPath error:error])
+            {
+                return NO;
+            }
             *pending = NO;
             return YES;
         }
@@ -469,17 +474,14 @@ static int KYAFullSync(NSString *path)
     {
         return NO;
     }
-    if(!directoryExists)
+    if(!directoryExists && mkdir(_directoryPath.fileSystemRepresentation, S_IRWXU) != 0)
     {
-        if(mkdir(_directoryPath.fileSystemRepresentation, S_IRWXU) != 0)
-        {
-            return KYALidFail(error, [self errorWithDescription:@"Could not create the restore journal folder." errorNumber:errno]);
-        }
-        int errorNumber = KYAFullSync(_directoryPath.stringByDeletingLastPathComponent);
-        if(errorNumber != 0)
-        {
-            return KYALidFail(error, [self errorWithDescription:@"Could not save the restore journal folder." errorNumber:errorNumber]);
-        }
+        return KYALidFail(error, [self errorWithDescription:@"Could not create the restore journal folder." errorNumber:errno]);
+    }
+    // An earlier mkdir may still be visible after its parent sync failed.
+    if(![self syncDirectoryAtPath:_directoryPath.stringByDeletingLastPathComponent error:error])
+    {
+        return NO;
     }
 
     // A temporary file left by an interrupted record keeps its own owner and
@@ -507,7 +509,7 @@ static int KYAFullSync(NSString *path)
         unlink(_temporaryFilePath.fileSystemRepresentation);
         return KYALidFail(error, [self errorWithDescription:@"Could not write the restore journal." errorNumber:errorNumber]);
     }
-    return [self syncDirectoryWithError:error];
+    return [self syncDirectoryAtPath:_directoryPath error:error];
 }
 
 - (BOOL)clearPendingWithError:(NSError **)error
@@ -521,15 +523,11 @@ static int KYAFullSync(NSString *path)
     {
         return YES;
     }
-    if(unlink(_filePath.fileSystemRepresentation) != 0)
+    if(unlink(_filePath.fileSystemRepresentation) != 0 && errno != ENOENT)
     {
-        if(errno == ENOENT)
-        {
-            return YES;
-        }
         return KYALidFail(error, [self errorWithDescription:@"Could not remove the restore journal." errorNumber:errno]);
     }
-    return [self syncDirectoryWithError:error];
+    return [self syncDirectoryAtPath:_directoryPath error:error];
 }
 
 @end

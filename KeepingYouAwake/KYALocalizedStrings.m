@@ -13,7 +13,7 @@
 #define KYA_L10N_OK NSLocalizedString(@"OK", @"OK")
 #define KYA_L10N_CANCEL NSLocalizedString(@"Cancel", @"Cancel")
 #define KYA_L10N_DEFAULT NSLocalizedString(@"Default", @"Default")
-#define KYA_L10N_CONTINUE NSLocalizedString(@"Continue", @"Continue")
+#define KYA_L10N_TURN_ON NSLocalizedString(@"Turn On", @"Turn On")
 #define KYA_L10N_OPEN_SYSTEM_SETTINGS NSLocalizedString(@"Open System Settings", @"Open System Settings")
 
 #pragma mark - Main Menu
@@ -45,18 +45,16 @@
 
 #define KYA_L10N_PREVENTING_SLEEP_FOR_TIME_BODY_TEXT NSLocalizedString(@"Afterwards your Mac will automatically go to sleep again when unused.", @"Afterwards your Mac will automatically go to sleep again when unused.")
 
-#define KYA_L10N_ALLOWING_SLEEP_TITLE NSLocalizedString(@"Allowing Sleep", @"Allowing Sleep")
-
-#define KYA_L10N_ALLOWING_SLEEP_BODY_TEXT NSLocalizedString(@"Your Mac will automatically go to sleep when unused.", @"Your Mac will automatically go to sleep when unused.")
+#define KYA_L10N_ACTIVATION_ENDED_TITLE NSLocalizedString(@"Keep-awake session ended", @"Notification when this activation ends, even if another account is still keeping the Mac awake.")
 
 #pragma mark - Keep Awake with the Lid Closed
 
 #define KYA_L10N_LID_CLOSED_PENDING NSLocalizedString(@"Waiting to keep awake with the lid closed…", @"Waiting to keep awake with the lid closed…")
 #define KYA_L10N_LID_CLOSED_ACTIVE NSLocalizedString(@"Staying awake with the lid closed", @"Staying awake with the lid closed")
 #define KYA_L10N_LID_CLOSED_CONSENT_TITLE NSLocalizedString(@"Keep this Mac awake with the lid closed?", @"Keep this Mac awake with the lid closed?")
-#define KYA_L10N_LID_CLOSED_CONSENT_MESSAGE NSLocalizedString(@"While KeepingYouAwake is active, closing the lid won’t put this Mac to sleep. This power setting applies to the whole Mac and every user account on it: closing the lid puts the Mac to sleep again only after every account using this setting has deactivated KeepingYouAwake.\n\nA closed Mac can get hot, so keep it out of bags and off soft surfaces. Next, an administrator needs to allow KeepingYouAwake to run in the background in System Settings.", @"While KeepingYouAwake is active, closing the lid won’t put this Mac to sleep. This power setting applies to the whole Mac and every user account on it: closing the lid puts the Mac to sleep again only after every account using this setting has deactivated KeepingYouAwake.\n\nA closed Mac can get hot, so keep it out of bags and off soft surfaces. Next, an administrator needs to allow KeepingYouAwake to run in the background in System Settings.")
-#define KYA_L10N_LID_CLOSED_APPROVAL_TITLE NSLocalizedString(@"Allow KeepingYouAwake in System Settings", @"Allow KeepingYouAwake in System Settings")
-#define KYA_L10N_LID_CLOSED_APPROVAL_MESSAGE NSLocalizedString(@"In Login Items, turn on KeepingYouAwake under “Allow in the Background”. Then turn on “Keep awake with the lid closed” again.", @"In Login Items, turn on KeepingYouAwake under “Allow in the Background”. Then turn on “Keep awake with the lid closed” again.")
+#define KYA_L10N_LID_CLOSED_CONSENT_MESSAGE NSLocalizedString(@"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.", @"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.")
+#define KYA_L10N_LID_CLOSED_APPROVAL_TITLE NSLocalizedString(@"Administrator approval needed", @"Administrator approval needed")
+#define KYA_L10N_LID_CLOSED_APPROVAL_MESSAGE NSLocalizedString(@"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.", @"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.")
 
 #define KYA_L10N_REINSTALL NSLocalizedString(@"Reinstall", @"Reinstall")
 #define KYA_L10N_LID_CLOSED_REINSTALL_ELLIPSIS NSLocalizedString(@"Reinstall Background Service…", @"Reinstall Background Service…")

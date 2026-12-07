@@ -1257,11 +1257,10 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
-					"KYA_APP_UPDATER_ENABLED=$(KYA_APP_UPDATER_ENABLED)",
+					"KYA_APP_UPDATER_ENABLED=1",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = KeepingYouAwake/Info.plist;
-				KYA_APP_UPDATER_ENABLED = 1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1286,11 +1285,10 @@
 				DEVELOPMENT_TEAM = 5KESHV9W85;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"KYA_APP_UPDATER_ENABLED=$(KYA_APP_UPDATER_ENABLED)",
+					"KYA_APP_UPDATER_ENABLED=1",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = KeepingYouAwake/Info.plist;
-				KYA_APP_UPDATER_ENABLED = 1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

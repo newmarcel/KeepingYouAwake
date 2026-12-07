@@ -10,49 +10,31 @@ https://keepingyouawake.app/
 
 or install it via [cask](http://caskroom.github.io/): `brew install --cask keepingyouawake`.
 
-The release and cask above are upstream builds. To build this fork with closed-lid support, select your signing team for the Direct app, its login item, and `KYALidService` in Xcode. Build with the official update feed disabled so updating cannot replace your local build:
-
-```sh
-xcodebuild -workspace KeepingYouAwake.xcworkspace -scheme 'KeepingYouAwake (Direct)' KYA_APP_UPDATER_ENABLED=0 build
-```
-
-This command builds the app but does not notarize it. To use the helper, sign and notarize the Direct app for distribution and install it in `/Applications` before requesting approval. The helper must be available before login to recover an interrupted session at boot.
-
 <img src="./Extras/Screenshot@2x.jpg" width="500" />
 
 ## How does it work?
 
-The app is a small wrapper around Apple's `caffeinate` command line utility. All current versions of macOS ship with this tool by default. You can read the manual page [here](https://web.archive.org/web/20140604153141/https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man8/caffeinate.8.html).
+For ordinary activations, KeepingYouAwake uses Apple's `caffeinate` command line utility. All current versions of macOS ship with this tool by default. You can read the manual page [here](https://web.archive.org/web/20140604153141/https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man8/caffeinate.8.html).
 
 ### Does it work on a MacBook with a closed lid?
 
-Ordinary activations use `caffeinate` and do not prevent sleep when the lid closes. This fork's Direct build has an optional closed-lid mode for MacBooks running macOS 13 or later. The App Store build has no such option.
+Ordinary activations do not prevent sleep when the lid closes. On MacBooks running macOS 13 or later, the Direct build offers an optional closed-lid mode. The App Store build does not include this option.
 
 ## Keep awake with the lid closed
 
-Closed-lid mode affects **the whole Mac**, not just the lid or the app that requested it. Do not put an awake MacBook in a bag or leave it on a soft surface. Avoid changing the system sleep setting with another utility during a session: macOS exposes one switch and does not identify who changed it.
+Closed-lid mode disables system sleep for **the whole Mac**, including other signed-in accounts. Avoid changing the system sleep setting with another utility during a session: macOS does not identify who changed it.
 
-In the Direct build, open **Settings › Advanced**, select **Keep awake with the lid closed**, and confirm. If macOS requests approval, open **System Settings › Login Items**, allow KeepingYouAwake to run in the background, then select the option again. Until approval is granted, the checkbox stays off.
+Install the Direct app in `/Applications`. In **Settings › Advanced**, select **Keep awake with the lid closed** and confirm. If macOS requests administrator approval, allow KeepingYouAwake to run in the background under **Login Items** in System Settings. Then return to Advanced settings and select the option again. Approval alone does not turn it on.
 
 During an activation, wait for **Staying awake with the lid closed** in the menu before closing the lid. If the helper cannot confirm protection, the app can still prevent idle sleep while the lid is open.
 
-The helper shares the setting across active sessions. If sleep was already disabled when the first session started, the helper leaves the setting alone. Otherwise it restores sleep after the last session ends. End all closed-lid sessions before revoking the helper's approval or removing the app.
+If sleep was already disabled when the first closed-lid session started, the helper leaves the setting alone. Otherwise it restores sleep after the last closed-lid session ends, even if the sessions belong to different accounts. End closed-lid sessions in every account before revoking approval or removing the app.
 
 If the app cannot reach an approved helper after an update, deactivate KeepingYouAwake in every account first. Choose **Reinstall Background Service…** in the menu. This restarts the service for the whole Mac. Approve it again if macOS asks, then start a new activation.
 
-### Remove the rule from an older build of this fork
-
-The new helper does not use `sudoers`. If you previously approved the old build, finish its active session and quit it first. Run this command from the account that enabled the feature to remove only that account's old rule:
-
-```sh
-sudo rm -i "/private/etc/sudoers.d/keepingyouawake-lid-closed-$(id -u)"
-```
-
-If you manually created a differently named rule, review it separately. Removing a rule does not require changing the Mac's current sleep setting.
-
 ## Is this dangerous?
 
-This utility will not harm your Mac because it is based on an official command line tool by Apple. **BUT** I cannot guarantee anything, so use this tool **AT YOUR OWN RISK**.
+An awake MacBook can build up heat, especially with the lid closed. Keep it on a hard, well-ventilated surface. End the activation and make sure the Mac is asleep or shut down before putting it in a bag.
 
 ## Inspired by Caffeine
 

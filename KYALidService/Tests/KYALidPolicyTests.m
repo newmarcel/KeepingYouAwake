@@ -644,6 +644,27 @@ static BOOL KYATestFail(NSError **error, KYALidPolicyError code)
 
 #pragma mark - File journal
 
+@interface KYALidFileRestoreJournal (DirectorySync)
+- (BOOL)syncDirectoryAtPath:(NSString *)path error:(NSError **)error;
+@end
+
+@interface KYAFaultingFileJournal : KYALidFileRestoreJournal
+@property (nonatomic, copy) NSString *failingSyncPath;
+@end
+
+@implementation KYAFaultingFileJournal
+
+- (BOOL)syncDirectoryAtPath:(NSString *)path error:(NSError **)error
+{
+    if([path isEqualToString:self.failingSyncPath])
+    {
+        return KYATestFail(error, KYALidPolicyErrorJournal);
+    }
+    return [super syncDirectoryAtPath:path error:error];
+}
+
+@end
+
 @interface KYALidFileRestoreJournalTests : XCTestCase
 @property (nonatomic) NSString *parentPath;
 @property (nonatomic) NSString *directoryPath;
@@ -694,6 +715,61 @@ static BOOL KYATestFail(NSError **error, KYALidPolicyError code)
     XCTAssertTrue([[self makeJournal] clearPendingWithError:NULL]);
     XCTAssertTrue([[self makeJournal] readPending:&pending error:NULL]);
     XCTAssertFalse(pending);
+}
+
+- (void)testAcquireRetriesParentSyncBeforeChangingSleep
+{
+    KYAFaultingFileJournal *journal = [[KYAFaultingFileJournal alloc] initWithDirectoryPath:self.directoryPath];
+    journal.failingSyncPath = self.parentPath;
+    KYAFakeSleepSetting *setting = [KYAFakeSleepSetting new];
+    setting.hasLid = YES;
+    KYALidPolicy *policy = [[KYALidPolicy alloc] initWithSleepSetting:setting journal:journal];
+
+    XCTAssertFalse([policy acquireWithError:NULL]);
+    XCTAssertTrue([NSFileManager.defaultManager fileExistsAtPath:self.directoryPath]);
+    XCTAssertFalse([policy acquireWithError:NULL]);
+    XCTAssertEqual(policy.leaseCount, 0);
+    XCTAssertEqual(setting.disableCount, 0);
+
+    journal.failingSyncPath = nil;
+    XCTAssertTrue([policy acquireWithError:NULL]);
+    XCTAssertEqual(setting.state, KYALidSleepStateDisabled);
+    XCTAssertTrue([policy releaseWithError:NULL]);
+    XCTAssertEqual(setting.state, 0);
+}
+
+- (void)testRecoveryRequiresDurableUnlinkEvenAfterRestart
+{
+    KYAFaultingFileJournal *journal = [[KYAFaultingFileJournal alloc] initWithDirectoryPath:self.directoryPath];
+    KYAFakeSleepSetting *setting = [KYAFakeSleepSetting new];
+    setting.hasLid = YES;
+    KYALidPolicy *policy = [[KYALidPolicy alloc] initWithSleepSetting:setting journal:journal];
+    XCTAssertTrue([policy acquireWithError:NULL]);
+
+    journal.failingSyncPath = self.directoryPath;
+    XCTAssertFalse([policy releaseWithError:NULL]);
+    XCTAssertEqual(setting.state, 0);
+    XCTAssertFalse([NSFileManager.defaultManager fileExistsAtPath:self.markerPath]);
+    // Someone else disables sleep after our restore but before recovery.
+    setting.state = KYALidSleepStateDisabled;
+    XCTAssertFalse([policy recoverWithError:NULL]);
+    XCTAssertTrue(policy.needsRecovery);
+
+    journal = [[KYAFaultingFileJournal alloc] initWithDirectoryPath:self.directoryPath];
+    journal.failingSyncPath = self.directoryPath;
+    policy = [[KYALidPolicy alloc] initWithSleepSetting:setting journal:journal];
+    XCTAssertFalse([journal clearPendingWithError:NULL]);
+    XCTAssertFalse([policy acquireWithError:NULL]);
+    XCTAssertTrue(policy.needsRecovery);
+    XCTAssertEqual(policy.leaseCount, 0);
+
+    journal.failingSyncPath = nil;
+    XCTAssertTrue([policy acquireWithError:NULL]);
+    XCTAssertFalse(policy.needsRecovery);
+    XCTAssertTrue([policy releaseWithError:NULL]);
+    XCTAssertEqual(setting.state, KYALidSleepStateDisabled);
+    XCTAssertEqual(setting.enableCount, 1);
+    XCTAssertEqual(setting.disableCount, 1);
 }
 
 - (void)testInterruptedRecordIsNotPending

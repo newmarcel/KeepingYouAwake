@@ -17,6 +17,7 @@ NSErrorDomain const KYALidClosedErrorDomain = @"info.marcel-dierkes.KeepingYouAw
 #define KYA_L10N_LID_NOT_REGISTERED NSLocalizedString(@"Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings.", @"Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings.")
 #define KYA_L10N_LID_REGISTRATION_FAILED NSLocalizedString(@"Couldn’t set up keeping awake with the lid closed", @"Couldn’t set up keeping awake with the lid closed")
 #define KYA_L10N_LID_ACQUIRE_FAILED NSLocalizedString(@"KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual.", @"KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual.")
+#define KYA_L10N_LID_STATUS_UNAVAILABLE NSLocalizedString(@"KeepingYouAwake couldn’t check the status of its background service. Try activating again.", @"KeepingYouAwake couldn’t check the status of its background service. Try activating again.")
 #define KYA_L10N_LID_REFUSED NSLocalizedString(@"The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual.", @"The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual.")
 #define KYA_L10N_LID_LOST NSLocalizedString(@"KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual.", @"KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual.")
 #define KYA_L10N_LID_MAY_STAY_AWAKE NSLocalizedString(@"Your Mac may stay awake with the lid closed", @"Your Mac may stay awake with the lid closed")
@@ -40,6 +41,9 @@ NSError *KYALidClosedErrorCreate(KYALidClosedError code, NSError *underlyingErro
             break;
         case KYALidClosedErrorAcquireFailed:
             recoverySuggestion = KYA_L10N_LID_ACQUIRE_FAILED;
+            break;
+        case KYALidClosedErrorStatusUnavailable:
+            recoverySuggestion = KYA_L10N_LID_STATUS_UNAVAILABLE;
             break;
         case KYALidClosedErrorRefused:
             recoverySuggestion = KYA_L10N_LID_REFUSED;

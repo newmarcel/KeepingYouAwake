@@ -38,6 +38,7 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 @property (nonatomic) NSMenuItem *lidClosedSeparatorItem;
 @property (nonatomic) NSMenuItem *lidClosedReinstallMenuItem;
 @property (nonatomic, nullable) NSError *lidClosedError;
+@property (nonatomic, nullable) NSError *lidClosedReleaseError;
 @end
 
 @implementation KYAAppController
@@ -512,12 +513,24 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 
 - (void)sleepWakeTimerDidChangeLidClosedProtection:(KYASleepWakeTimer *)sleepWakeTimer
 {
+    if(sleepWakeTimer.lidClosedProtection == KYALidClosedProtectionActive)
+    {
+        self.lidClosedError = nil;
+    }
     [self updateLidClosedMenuItem];
 }
 
 - (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer lidClosedProtectionDidFailWithError:(NSError *)error
 {
-    self.lidClosedError = error;
+    if([error.domain isEqualToString:KYALidClosedErrorDomain] && error.code == KYALidClosedErrorReleaseFailed)
+    {
+        // A later acquisition does not confirm release of this lease.
+        self.lidClosedReleaseError = error;
+    }
+    else
+    {
+        self.lidClosedError = error;
+    }
     [self updateLidClosedMenuItem];
 
     Auto notification = [KYAUserNotification new];
@@ -534,7 +547,7 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 - (void)updateLidClosedMenuItem
 {
     Auto protection = self.sleepWakeTimer.lidClosedProtection;
-    Auto error = self.lidClosedError;
+    Auto error = self.lidClosedError ?: self.lidClosedReleaseError;
     Auto item = self.lidClosedMenuItem;
     item.action = nil;
     item.toolTip = nil;

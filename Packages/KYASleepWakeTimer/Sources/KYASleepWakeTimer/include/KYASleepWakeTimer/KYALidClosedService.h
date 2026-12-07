@@ -33,6 +33,9 @@ typedef NS_ERROR_ENUM(KYALidClosedErrorDomain, KYALidClosedError)
 
     /// The service answered, but refused the lease.
     KYALidClosedErrorRefused,
+
+    /// The service's approval status could not be determined.
+    KYALidClosedErrorStatusUnavailable,
 };
 
 typedef NS_ENUM(NSInteger, KYALidClosedApproval)

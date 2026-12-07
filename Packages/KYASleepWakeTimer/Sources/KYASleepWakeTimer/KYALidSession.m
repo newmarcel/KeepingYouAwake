@@ -3,7 +3,7 @@
 //  KYASleepWakeTimer
 //
 
-#import <KYASleepWakeTimer/KYALidSession.h>
+#import "KYALidSession.h"
 #import <KYASleepWakeTimer/KYALidSessionProtocol.h>
 #import <KYACommon/KYACommon.h>
 #import "KYALidClosedService+Private.h"
@@ -40,7 +40,6 @@ typedef NS_ENUM(NSInteger, KYALidSessionState)
     {
         self.connectionFactory = connectionFactory;
         self.eventHandler = eventHandler;
-        self.replyTimeout = 10.0;
         self.log = KYALogCreateWithCategory("LidSession");
     }
     return self;
@@ -90,7 +89,7 @@ typedef NS_ENUM(NSInteger, KYALidSessionState)
 
     if(connection == nil)
     {
-        [self failWithError:error ?: KYALidClosedErrorCreate(KYALidClosedErrorAcquireFailed, nil)];
+        [self failWithError:error ?: KYALidClosedErrorCreate(KYALidClosedErrorStatusUnavailable, nil)];
         return;
     }
 
@@ -219,10 +218,14 @@ typedef NS_ENUM(NSInteger, KYALidSessionState)
 - (void)armTimeoutForState:(KYALidSessionState)state
 {
     AutoWeak weakSelf = self;
-    Auto deadline = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(self.replyTimeout * NSEC_PER_SEC));
-    dispatch_after(deadline, dispatch_get_main_queue(), ^{
+    [self scheduleReplyTimeout:^{
         [weakSelf timeOutInState:state];
-    });
+    }];
+}
+
+- (void)scheduleReplyTimeout:(dispatch_block_t)timeout
+{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC), dispatch_get_main_queue(), timeout);
 }
 
 - (void)timeOutInState:(KYALidSessionState)state
@@ -234,6 +237,10 @@ typedef NS_ENUM(NSInteger, KYALidSessionState)
     if(state == KYALidSessionStateReleasing)
     {
         [self releaseDidFailWithError:timeout];
+    }
+    else if(state == KYALidSessionStateConnecting)
+    {
+        [self failWithError:KYALidClosedErrorCreate(KYALidClosedErrorStatusUnavailable, timeout)];
     }
     else
     {
