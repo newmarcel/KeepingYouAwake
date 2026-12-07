@@ -10,6 +10,14 @@ https://keepingyouawake.app/
 
 or install it via [cask](http://caskroom.github.io/): `brew install --cask keepingyouawake`.
 
+The release and cask above are upstream builds. To build this fork with closed-lid support, select your signing team for the Direct app, its login item, and `KYALidService` in Xcode. Build with the official update feed disabled so updating cannot replace your local build:
+
+```sh
+xcodebuild -workspace KeepingYouAwake.xcworkspace -scheme 'KeepingYouAwake (Direct)' KYA_APP_UPDATER_ENABLED=0 build
+```
+
+This command builds the app but does not notarize it. To use the helper, sign and notarize the Direct app for distribution and install it in `/Applications` before requesting approval. The helper must be available before login to recover an interrupted session at boot.
+
 <img src="./Extras/Screenshot@2x.jpg" width="500" />
 
 ## How does it work?
@@ -18,31 +26,29 @@ The app is a small wrapper around Apple's `caffeinate` command line utility. All
 
 ### Does it work on a MacBook with a closed lid?
 
-Not by default. `caffeinate` cannot keep a portable Mac awake with its lid closed, so out of the box KeepingYouAwake only prevents sleep on desktop Macs and portable Macs with an open lid. This fork adds an opt-in setting for it; see [Keep awake with the lid closed](#keep-awake-with-the-lid-closed).
+Ordinary activations use `caffeinate` and do not prevent sleep when the lid closes. This fork's Direct build has an optional closed-lid mode for MacBooks running macOS 13 or later. The App Store build has no such option.
 
 ## Keep awake with the lid closed
 
-When *Settings › Advanced › Keep awake with the lid closed* is enabled, every activation also runs `sudo -n /usr/bin/pmset -a disablesleep 1`, which stops the Mac from sleeping when the lid closes. When the activation ends (manually, when its duration is over, on quit, or when the app crashes) it runs `sudo -n /usr/bin/pmset -a disablesleep 0` to allow sleep again.
+Closed-lid mode affects **the whole Mac**, not just the lid or the app that requested it. Do not put an awake MacBook in a bag or leave it on a soft surface. Avoid changing the system sleep setting with another utility during a session: macOS exposes one switch and does not identify who changed it.
 
-`pmset` needs root. The app runs it through a sudoers rule that allows exactly these two commands and nothing else, the same approach as Amphetamine's Power Protect. The first time you turn the setting on, macOS asks for an administrator's password and the app installs the rule at `/etc/sudoers.d/keepingyouawake-lid-closed` (checked with `visudo` first, owned by root, mode `440`). If you cancel, the setting stays off. It applies from the next activation.
+In the Direct build, open **Settings › Advanced**, select **Keep awake with the lid closed**, and confirm. If macOS requests approval, open **System Settings › Login Items**, allow KeepingYouAwake to run in the background, then select the option again. Until approval is granted, the checkbox stays off.
 
-Running `sudo` needs the app outside the App Sandbox, so this fork is built without it. Its settings therefore live in `~/Library/Preferences/info.marcel-dierkes.KeepingYouAwake.plist` instead of the app's container, and automatic update checks are off: an official update would replace the fork.
+During an activation, wait for **Staying awake with the lid closed** in the menu before closing the lid. If the helper cannot confirm protection, the app can still prevent idle sleep while the lid is open.
 
-### Remove the sudoers rule
+The helper shares the setting across active sessions. If sleep was already disabled when the first session started, the helper leaves the setting alone. Otherwise it restores sleep after the last session ends. End all closed-lid sessions before revoking the helper's approval or removing the app.
 
-Turn the setting off, make sure sleep is allowed again, and delete the file:
+If the app cannot reach an approved helper after an update, deactivate KeepingYouAwake in every account first. Choose **Reinstall Background Service…** in the menu. This restarts the service for the whole Mac. Approve it again if macOS asks, then start a new activation.
+
+### Remove the rule from an older build of this fork
+
+The new helper does not use `sudoers`. If you previously approved the old build, finish its active session and quit it first. Run this command from the account that enabled the feature to remove only that account's old rule:
 
 ```sh
-sudo /usr/bin/pmset -a disablesleep 0
-sudo rm /etc/sudoers.d/keepingyouawake-lid-closed
+sudo rm -i "/private/etc/sudoers.d/keepingyouawake-lid-closed-$(id -u)"
 ```
 
-### Caveats
-
-- **The flag is global.** `disablesleep` is a system-wide setting, not a per-process assertion like `caffeinate`. While an activation is running it affects the whole system, not just the lid, and other apps or users see sleep as disabled. Check the current value with `pmset -g | grep SleepDisabled`.
-- **Heat.** A closed lid traps heat. A fanless MacBook Air throttles its CPU when it gets hot, so long, heavy workloads run slower with the lid closed. Do not leave it in a bag or on a soft surface.
-- **Battery deactivation still applies.** If the battery threshold setting deactivates KeepingYouAwake, the activation ends and the Mac sleeps with the lid closed as usual.
-- **Reboots are unverified.** Whether `disablesleep 1` survives a reboot or a forced power-off in the middle of an activation has not been tested. If the Mac refuses to sleep afterwards, run `sudo /usr/bin/pmset -a disablesleep 0`.
+If you manually created a differently named rule, review it separately. Removing a rule does not require changing the Mac's current sleep setting.
 
 ## Is this dangerous?
 

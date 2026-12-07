@@ -48,7 +48,7 @@ KYA_GENERATE_BOOL_PROPERTY(shouldAllowDisplaySleep,
 
 KYA_GENERATE_BOOL_PROPERTY(shouldKeepAwakeWithLidClosed,
                            keepAwakeWithLidClosed,
-                           KeepAwakeWithLidClosed);
+                           KeepAwakeWithLidClosedService);
 
 KYA_GENERATE_BOOL_PROPERTY(isMenuBarIconHighlightDisabled,
                            menuBarIconHighlightDisabled,

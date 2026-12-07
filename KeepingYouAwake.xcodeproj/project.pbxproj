@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA085D1021D6BAB6003D9B1B /* container-migration.plist in Resources */ = {isa = PBXBuildFile; fileRef = DA085D0F21D6BAB6003D9B1B /* container-migration.plist */; };
 		DA13771A25E969FF00FB0FAD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA13771925E969FF00FB0FAD /* Assets.xcassets */; };
 		DA25063027C2486D0052CCD8 /* KYADeviceInfo in Frameworks */ = {isa = PBXBuildFile; productRef = DA25062F27C2486D0052CCD8 /* KYADeviceInfo */; };
 		DA25063227C248710052CCD8 /* KYADeviceInfo in Frameworks */ = {isa = PBXBuildFile; productRef = DA25063127C248710052CCD8 /* KYADeviceInfo */; };
@@ -83,6 +84,7 @@
 		DAD3CF6D271186720006CA14 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = DA637B3E19F14693004C8838 /* main.m */; };
 		DAD3CF73271186720006CA14 /* KYAAdvancedSettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DA4835F226F8CF100073A062 /* KYAAdvancedSettingsViewController.xib */; };
 		DAD3CF78271186720006CA14 /* KYAAboutSettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAD9834826F8A9AE00234FB8 /* KYAAboutSettingsViewController.xib */; };
+		DAD3CF7A271186720006CA14 /* container-migration.plist in Resources */ = {isa = PBXBuildFile; fileRef = DA085D0F21D6BAB6003D9B1B /* container-migration.plist */; };
 		DAD3CF7B271186720006CA14 /* KYAAddDurationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAD983A926F9C46600234FB8 /* KYAAddDurationViewController.xib */; };
 		DAD3CF7C271186720006CA14 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA13771925E969FF00FB0FAD /* Assets.xcassets */; };
 		DAD3CF7D271186720006CA14 /* KYAUpdateSettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAD9834E26F8BB0500234FB8 /* KYAUpdateSettingsViewController.xib */; };
@@ -100,6 +102,13 @@
 		DAD9838A26F9037900234FB8 /* KYADurationSettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAD9838C26F9037900234FB8 /* KYADurationSettingsViewController.xib */; };
 		DAD983A726F9C46600234FB8 /* KYAAddDurationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAD983A926F9C46600234FB8 /* KYAAddDurationViewController.xib */; };
 		DAEF160C277C67D800EA9478 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = DAEF160B277C67D800EA9478 /* Sparkle */; };
+		DA1D5E000000000000000B01 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A02 /* main.m */; };
+		DA1D5E000000000000000B02 /* KYALidPolicy.m in Sources */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A04 /* KYALidPolicy.m */; };
+		DA1D5E000000000000000B03 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A07 /* Foundation.framework */; };
+		DA1D5E000000000000000B04 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A08 /* Security.framework */; };
+		DA1D5E000000000000000B05 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A09 /* IOKit.framework */; };
+		DA1D5E000000000000000B06 /* KYALidService in Embed Lid Service */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A01 /* KYALidService */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		DA1D5E000000000000000B07 /* info.marcel-dierkes.KeepingYouAwake.LidService.plist in Embed Lid Service Daemon */ = {isa = PBXBuildFile; fileRef = DA1D5E000000000000000A05 /* info.marcel-dierkes.KeepingYouAwake.LidService.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -116,6 +125,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = DA658E6A21CE907B0049F4C1;
 			remoteInfo = "KeepingYouAwake Launcher";
+		};
+		DA1D5E000000000000000E01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA637B3119F14693004C8838 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA1D5E000000000000000D01;
+			remoteInfo = KYALidService;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -162,9 +178,33 @@
 			name = "Embed Launcher";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DA1D5E000000000000000E03 /* Embed Lid Service */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				DA1D5E000000000000000B06 /* KYALidService in Embed Lid Service */,
+			);
+			name = "Embed Lid Service";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA1D5E000000000000000E04 /* Embed Lid Service Daemon */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+				DA1D5E000000000000000B07 /* info.marcel-dierkes.KeepingYouAwake.LidService.plist in Embed Lid Service Daemon */,
+			);
+			name = "Embed Lid Service Daemon";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DA085D0F21D6BAB6003D9B1B /* container-migration.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "container-migration.plist"; sourceTree = "<group>"; };
+		DA0CA9FE21D0111600879C8B /* KeepingYouAwake.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeepingYouAwake.entitlements; sourceTree = "<group>"; };
 		DA13771925E969FF00FB0FAD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DA2C0E322700629A006E9991 /* KYAAppUpdater.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYAAppUpdater.h; sourceTree = "<group>"; };
 		DA2C0E332700629A006E9991 /* KYAAppUpdater.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KYAAppUpdater.m; sourceTree = "<group>"; };
@@ -234,6 +274,7 @@
 		DAD68A7B27C957B30036ED19 /* MainMenu.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
 		DAD68A7F27C957E20036ED19 /* KYAMainMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KYAMainMenu.h; sourceTree = "<group>"; };
 		DAD68A8027C957E20036ED19 /* KYAMainMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KYAMainMenu.m; sourceTree = "<group>"; };
+		DAD90B5627B001B800F5C186 /* KeepingYouAwake-Direct.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "KeepingYouAwake-Direct.entitlements"; sourceTree = "<group>"; };
 		DAD982F726F883DF00234FB8 /* KYASettingsLocalizedStrings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYASettingsLocalizedStrings.h; sourceTree = "<group>"; };
 		DAD982F926F8849A00234FB8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/KYAGeneralSettingsViewController.xib; sourceTree = "<group>"; };
 		DAD9834826F8A9AE00234FB8 /* KYAAboutSettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = KYAAboutSettingsViewController.xib; sourceTree = "<group>"; };
@@ -241,6 +282,16 @@
 		DAD9838B26F9037900234FB8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/KYADurationSettingsViewController.xib; sourceTree = "<group>"; };
 		DAD983A826F9C46600234FB8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/KYAAddDurationViewController.xib; sourceTree = "<group>"; };
 		DAE9C00D26107E1A00F9ED76 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration.xcconfig; sourceTree = SOURCE_ROOT; };
+		DA1D5E000000000000000A01 /* KYALidService */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = KYALidService; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA1D5E000000000000000A02 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		DA1D5E000000000000000A03 /* KYALidPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYALidPolicy.h; sourceTree = "<group>"; };
+		DA1D5E000000000000000A04 /* KYALidPolicy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KYALidPolicy.m; sourceTree = "<group>"; };
+		DA1D5E000000000000000A05 /* info.marcel-dierkes.KeepingYouAwake.LidService.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "info.marcel-dierkes.KeepingYouAwake.LidService.plist"; sourceTree = "<group>"; };
+		DA1D5E000000000000000A06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DA1D5E000000000000000A07 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		DA1D5E000000000000000A08 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		DA1D5E000000000000000A09 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		DA1D5E000000000000000A0A /* KYALidService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYALidService.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -282,12 +333,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DA1D5E000000000000000D03 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA1D5E000000000000000B03 /* Foundation.framework in Frameworks */,
+				DA1D5E000000000000000B04 /* Security.framework in Frameworks */,
+				DA1D5E000000000000000B05 /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		DA25062727C244240052CCD8 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				DA1D5E000000000000000A07 /* Foundation.framework */,
+				DA1D5E000000000000000A09 /* IOKit.framework */,
+				DA1D5E000000000000000A08 /* Security.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -377,6 +441,7 @@
 			children = (
 				DA637B3B19F14693004C8838 /* KeepingYouAwake */,
 				DA658E6C21CE907B0049F4C1 /* KYALauncher */,
+				DA1D5E000000000000000C01 /* KYALidService */,
 				DA637B3A19F14693004C8838 /* Products */,
 				DA25062727C244240052CCD8 /* Frameworks */,
 			);
@@ -388,6 +453,7 @@
 				DA637B3919F14693004C8838 /* KeepingYouAwake.app */,
 				DA658E6B21CE907B0049F4C1 /* KeepingYouAwake Launcher.app */,
 				DAD3CF8F271186720006CA14 /* KeepingYouAwake.app */,
+				DA1D5E000000000000000A01 /* KYALidService */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -420,6 +486,19 @@
 				DA658E7821CE907D0049F4C1 /* KYALauncher.entitlements */,
 			);
 			path = KYALauncher;
+			sourceTree = "<group>";
+		};
+		DA1D5E000000000000000C01 /* KYALidService */ = {
+			isa = PBXGroup;
+			children = (
+				DA1D5E000000000000000A0A /* KYALidService.h */,
+				DA1D5E000000000000000A02 /* main.m */,
+				DA1D5E000000000000000A03 /* KYALidPolicy.h */,
+				DA1D5E000000000000000A04 /* KYALidPolicy.m */,
+				DA1D5E000000000000000A06 /* Info.plist */,
+				DA1D5E000000000000000A05 /* info.marcel-dierkes.KeepingYouAwake.LidService.plist */,
+			);
+			path = KYALidService;
 			sourceTree = "<group>";
 		};
 		DA82560E22FB5B31005ECB3A /* KYAActivationDurationsMenuController */ = {
@@ -510,8 +589,11 @@
 				DA99FF672E2ACF49003B3E09 /* AppIcon.icon */,
 				DA13771925E969FF00FB0FAD /* Assets.xcassets */,
 				DAE9C00D26107E1A00F9ED76 /* Configuration.xcconfig */,
+				DA085D0F21D6BAB6003D9B1B /* container-migration.plist */,
 				DA898C6E2A3EEE460005A48A /* Credits.rtf */,
 				DA637B3D19F14693004C8838 /* Info.plist */,
+				DAD90B5627B001B800F5C186 /* KeepingYouAwake-Direct.entitlements */,
+				DA0CA9FE21D0111600879C8B /* KeepingYouAwake.entitlements */,
 				DA4F7F502A3F21E100C7C076 /* Localizable.xcstrings */,
 				DA637B3E19F14693004C8838 /* main.m */,
 				DAD68A7B27C957B30036ED19 /* MainMenu.xib */,
@@ -580,11 +662,14 @@
 				DAD3CF72271186720006CA14 /* Resources */,
 				DAD3CF82271186720006CA14 /* Embed Frameworks */,
 				DAD3CF85271186720006CA14 /* Embed Launcher */,
+				DA1D5E000000000000000E03 /* Embed Lid Service */,
+				DA1D5E000000000000000E04 /* Embed Lid Service Daemon */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				DAD3CF57271186720006CA14 /* PBXTargetDependency */,
+				DA1D5E000000000000000E02 /* PBXTargetDependency */,
 			);
 			name = "KeepingYouAwake (Direct)";
 			packageProductDependencies = (
@@ -602,6 +687,22 @@
 			productReference = DAD3CF8F271186720006CA14 /* KeepingYouAwake.app */;
 			productType = "com.apple.product-type.application";
 		};
+		DA1D5E000000000000000D01 /* KYALidService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA1D5E000000000000000D04 /* Build configuration list for PBXNativeTarget "KYALidService" */;
+			buildPhases = (
+				DA1D5E000000000000000D02 /* Sources */,
+				DA1D5E000000000000000D03 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KYALidService;
+			productName = KYALidService;
+			productReference = DA1D5E000000000000000A01 /* KYALidService */;
+			productType = "com.apple.product-type.tool";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -618,6 +719,9 @@
 						CreatedOnToolsVersion = 6.0.1;
 						SystemCapabilities = {
 							com.apple.HardenedRuntime = {
+								enabled = 1;
+							};
+							com.apple.Sandbox = {
 								enabled = 1;
 							};
 						};
@@ -672,6 +776,7 @@
 				DA637B3819F14693004C8838 /* KeepingYouAwake */,
 				DAD3CF56271186720006CA14 /* KeepingYouAwake (Direct) */,
 				DA658E6A21CE907B0049F4C1 /* KeepingYouAwake Launcher */,
+				DA1D5E000000000000000D01 /* KYALidService */,
 			);
 		};
 /* End PBXProject section */
@@ -685,6 +790,7 @@
 				DA4F7F472A3F218D00C7C076 /* KYASettings.xcstrings in Resources */,
 				DA898C6F2A3EEE460005A48A /* Credits.rtf in Resources */,
 				DAD9834926F8A9AE00234FB8 /* KYAAboutSettingsViewController.xib in Resources */,
+				DA085D1021D6BAB6003D9B1B /* container-migration.plist in Resources */,
 				DAD983A726F9C46600234FB8 /* KYAAddDurationViewController.xib in Resources */,
 				DA13771A25E969FF00FB0FAD /* Assets.xcassets in Resources */,
 				DA96767F27CA720E00A9DCB8 /* KYABatterySettingsViewController.xib in Resources */,
@@ -715,6 +821,7 @@
 				DA4F7F482A3F218D00C7C076 /* KYASettings.xcstrings in Resources */,
 				DA898C702A3EEE460005A48A /* Credits.rtf in Resources */,
 				DAD3CF78271186720006CA14 /* KYAAboutSettingsViewController.xib in Resources */,
+				DAD3CF7A271186720006CA14 /* container-migration.plist in Resources */,
 				DAD3CF7B271186720006CA14 /* KYAAddDurationViewController.xib in Resources */,
 				DAD3CF7C271186720006CA14 /* Assets.xcassets in Resources */,
 				DA96768027CA720E00A9DCB8 /* KYABatterySettingsViewController.xib in Resources */,
@@ -796,6 +903,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DA1D5E000000000000000D02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA1D5E000000000000000B01 /* main.m in Sources */,
+				DA1D5E000000000000000B02 /* KYALidPolicy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -808,6 +924,11 @@
 			isa = PBXTargetDependency;
 			target = DA658E6A21CE907B0049F4C1 /* KeepingYouAwake Launcher */;
 			targetProxy = DAD3CF58271186720006CA14 /* PBXContainerItemProxy */;
+		};
+		DA1D5E000000000000000E02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA1D5E000000000000000D01 /* KYALidService */;
+			targetProxy = DA1D5E000000000000000E01 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1014,6 +1135,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KeepingYouAwake/KeepingYouAwake.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -1035,6 +1157,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KeepingYouAwake/KeepingYouAwake.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
@@ -1125,6 +1248,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "KeepingYouAwake/KeepingYouAwake-Direct.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -1133,10 +1257,11 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
-					"KYA_APP_UPDATER_ENABLED=1",
+					"KYA_APP_UPDATER_ENABLED=$(KYA_APP_UPDATER_ENABLED)",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = KeepingYouAwake/Info.plist;
+				KYA_APP_UPDATER_ENABLED = 1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1152,6 +1277,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "KeepingYouAwake/KeepingYouAwake-Direct.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
@@ -1160,10 +1286,11 @@
 				DEVELOPMENT_TEAM = 5KESHV9W85;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"KYA_APP_UPDATER_ENABLED=1",
+					"KYA_APP_UPDATER_ENABLED=$(KYA_APP_UPDATER_ENABLED)",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = KeepingYouAwake/Info.plist;
+				KYA_APP_UPDATER_ENABLED = 1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1173,6 +1300,48 @@
 				PRODUCT_NAME = KeepingYouAwake;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		DA1D5E000000000000000D05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 5KESHV9W85;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Packages/KYASleepWakeTimer/Sources/KYASleepWakeTimer/include";
+				INFOPLIST_FILE = KYALidService/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "info.marcel-dierkes.KeepingYouAwake.LidService";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		DA1D5E000000000000000D06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 5KESHV9W85;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Packages/KYASleepWakeTimer/Sources/KYASleepWakeTimer/include";
+				INFOPLIST_FILE = KYALidService/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				OTHER_CODE_SIGN_FLAGS = "$(inherited) --timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = "info.marcel-dierkes.KeepingYouAwake.LidService";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
 			};
 			name = Release;
 		};
@@ -1211,6 +1380,15 @@
 			buildConfigurations = (
 				DAD3CF8D271186720006CA14 /* Debug */,
 				DAD3CF8E271186720006CA14 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA1D5E000000000000000D04 /* Build configuration list for PBXNativeTarget "KYALidService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA1D5E000000000000000D05 /* Debug */,
+				DA1D5E000000000000000D06 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -10,11 +10,10 @@
 
 @implementation NSURL (KYAStatusItemImage)
 
-+ (NSURL *)kya_customIconsDirectoryURL
++ (NSURL *)kya_documentsDirectoryURL
 {
-    Auto applicationSupport = [NSFileManager.defaultManager URLsForDirectory:NSApplicationSupportDirectory
-                                                                    inDomains:NSUserDomainMask].lastObject;
-    return [applicationSupport URLByAppendingPathComponent:@"KeepingYouAwake" isDirectory:YES];
+    return [NSFileManager.defaultManager URLsForDirectory:NSDocumentDirectory
+                                                inDomains:NSUserDomainMask].lastObject;
 }
 
 + (NSURL *)kya_iconImageFileURLWithName:(NSImageName)imageName isRetinaIcon:(BOOL)isRetinaIcon
@@ -22,7 +21,7 @@
     NSParameterAssert(imageName);
     Auto suffix = isRetinaIcon ? @"@2x" : @"";
     Auto composedName = [NSString stringWithFormat:@"%@%@.png", imageName, suffix];
-    return [NSURL.kya_customIconsDirectoryURL URLByAppendingPathComponent:composedName];
+    return [NSURL.kya_documentsDirectoryURL URLByAppendingPathComponent:composedName];
 }
 
 @end

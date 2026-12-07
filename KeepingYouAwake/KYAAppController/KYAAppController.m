@@ -18,6 +18,8 @@
 #define KYA_MINUTES(m) (m * 60.0f)
 #define KYA_HOURS(h) (h * 3600.0f)
 
+static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedIdentifier";
+
 @interface KYAAppController () <KYAStatusItemControllerDataSource, KYAStatusItemControllerDelegate, KYAActivationDurationsMenuControllerDelegate, KYASleepWakeTimerDelegate>
 @property (nonatomic, readwrite) KYASleepWakeTimer *sleepWakeTimer;
 @property (nonatomic, readwrite) KYAStatusItemController *statusItemController;
@@ -30,6 +32,12 @@
 
 // Menu
 @property (nonatomic) NSMenu *menu;
+
+// Keep Awake with the Lid Closed
+@property (nonatomic) NSMenuItem *lidClosedMenuItem;
+@property (nonatomic) NSMenuItem *lidClosedSeparatorItem;
+@property (nonatomic) NSMenuItem *lidClosedReinstallMenuItem;
+@property (nonatomic, nullable) NSError *lidClosedError;
 @end
 
 @implementation KYAAppController
@@ -85,6 +93,19 @@
     self.menuController = menuController;
     
     self.menu = KYACreateMainMenuWithActivationDurationsSubMenu(menuController.menu);
+
+    Auto lidClosedMenuItem = [[NSMenuItem alloc] initWithTitle:@"" action:nil keyEquivalent:@""];
+    lidClosedMenuItem.target = self;
+    self.lidClosedMenuItem = lidClosedMenuItem;
+    self.lidClosedSeparatorItem = NSMenuItem.separatorItem;
+    self.lidClosedReinstallMenuItem = [[NSMenuItem alloc] initWithTitle:KYA_L10N_LID_CLOSED_REINSTALL_ELLIPSIS
+                                                                  action:@selector(reinstallLidClosedService:)
+                                                           keyEquivalent:@""];
+    self.lidClosedReinstallMenuItem.target = self;
+    [self.menu insertItem:self.lidClosedMenuItem atIndex:0];
+    [self.menu insertItem:self.lidClosedReinstallMenuItem atIndex:1];
+    [self.menu insertItem:self.lidClosedSeparatorItem atIndex:2];
+    [self updateLidClosedMenuItem];
 }
 
 #pragma mark - Status Item Controller
@@ -476,6 +497,9 @@
     self.statusItemController.appearance = KYAStatusItemAppearanceActive;
     
     [self enableDevicePowerMonitoring];
+
+    self.lidClosedError = nil;
+    [self updateLidClosedMenuItem];
 }
 
 - (void)sleepWakeTimerDidDeactivate:(KYASleepWakeTimer *)sleepWakeTimer
@@ -484,6 +508,131 @@
     self.statusItemController.appearance = KYAStatusItemAppearanceInactive;
     
     [self disableDevicePowerMonitoring];
+}
+
+- (void)sleepWakeTimerDidChangeLidClosedProtection:(KYASleepWakeTimer *)sleepWakeTimer
+{
+    [self updateLidClosedMenuItem];
+}
+
+- (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer lidClosedProtectionDidFailWithError:(NSError *)error
+{
+    self.lidClosedError = error;
+    [self updateLidClosedMenuItem];
+
+    Auto notification = [KYAUserNotification new];
+    notification.identifier = KYALidClosedUserNotificationIdentifier;
+    notification.title = error.localizedDescription;
+    notification.bodyText = error.localizedRecoverySuggestion;
+    [KYAUserNotificationCenter.sharedCenter postNotification:notification];
+}
+
+#pragma mark - Keep Awake with the Lid Closed
+
+/// Shows whether the activation keeps the Mac awake with the lid closed,
+/// or why it does not.
+- (void)updateLidClosedMenuItem
+{
+    Auto protection = self.sleepWakeTimer.lidClosedProtection;
+    Auto error = self.lidClosedError;
+    Auto item = self.lidClosedMenuItem;
+    item.action = nil;
+    item.toolTip = nil;
+
+    switch(protection)
+    {
+        case KYALidClosedProtectionPending:
+            item.title = KYA_L10N_LID_CLOSED_PENDING;
+            break;
+        case KYALidClosedProtectionActive:
+            item.title = KYA_L10N_LID_CLOSED_ACTIVE;
+            break;
+        case KYALidClosedProtectionOff:
+            item.title = error.localizedDescription ?: @"";
+            item.toolTip = error.localizedRecoverySuggestion;
+            if([error.domain isEqualToString:KYALidClosedErrorDomain] && error.code == KYALidClosedErrorRequiresApproval)
+            {
+                item.action = @selector(openLidClosedSystemSettings:);
+            }
+            break;
+    }
+
+    BOOL hidden = (protection == KYALidClosedProtectionOff && error == nil);
+    item.hidden = hidden;
+    self.lidClosedSeparatorItem.hidden = hidden;
+
+    // Only an approved service that could not be reached may need reinstalling.
+    BOOL unreachable = (protection == KYALidClosedProtectionOff
+                        && [error.domain isEqualToString:KYALidClosedErrorDomain]
+                        && error.code == KYALidClosedErrorAcquireFailed);
+    self.lidClosedReinstallMenuItem.hidden = !unreachable;
+}
+
+- (void)openLidClosedSystemSettings:(id)sender
+{
+    if(@available(macOS 13.0, *))
+    {
+        [KYALidClosedService openSystemSettings];
+    }
+}
+
+- (void)reinstallLidClosedService:(id)sender
+{
+    if(@available(macOS 13.0, *))
+    {
+        [self activateApplication];
+
+        // Reinstalling stops the service for everyone, so this account must not rely on it.
+        if([self.sleepWakeTimer isScheduled])
+        {
+            Auto alert = [NSAlert new];
+            alert.messageText = KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_TITLE;
+            alert.informativeText = KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_MESSAGE;
+            [alert runModal];
+            return;
+        }
+
+        Auto alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleWarning;
+        alert.messageText = KYA_L10N_LID_CLOSED_REINSTALL_TITLE;
+        alert.informativeText = KYA_L10N_LID_CLOSED_REINSTALL_MESSAGE;
+        Auto reinstallButton = [alert addButtonWithTitle:KYA_L10N_REINSTALL];
+        reinstallButton.tag = NSModalResponseOK;
+        [alert addButtonWithTitle:KYA_L10N_CANCEL];
+        if([alert runModal] != NSModalResponseOK) { return; }
+
+        AutoWeak weakSelf = self;
+        [KYALidClosedService reinstallWithCompletion:^(KYALidClosedApproval approval, NSError *error) {
+            Auto strongSelf = weakSelf;
+            strongSelf.lidClosedError = (approval == KYALidClosedApprovalFailed) ? error : nil;
+            [strongSelf updateLidClosedMenuItem];
+
+            switch(approval)
+            {
+                case KYALidClosedApprovalApproved:
+                    break;
+                case KYALidClosedApprovalRequired:
+                    [KYALidClosedService openSystemSettings];
+                    break;
+                case KYALidClosedApprovalFailed:
+                    [strongSelf activateApplication];
+                    [[NSAlert alertWithError:error] runModal];
+                    break;
+            }
+        }];
+    }
+}
+
+- (void)activateApplication
+{
+    if(@available(macOS 14.0, *))
+    {
+        [NSApplication.sharedApplication activate];
+    }
+    else
+    {
+        [NSApplication.sharedApplication activateIgnoringOtherApps:YES];
+    }
 }
 
 @end

@@ -52,7 +52,24 @@ KYA_GENERATE_BOOL_TEST(shouldAllowDisplaySleep,
 
 KYA_GENERATE_BOOL_TEST(shouldKeepAwakeWithLidClosed,
                        keepAwakeWithLidClosed,
-                       KYAUserDefaultsKeyKeepAwakeWithLidClosed);
+                       KYAUserDefaultsKeyKeepAwakeWithLidClosedService);
+
+- (void)testLegacyLidClosedOptInIsNotMigrated
+{
+    // The sudoers-based setting's opt-in must not enable the lid service.
+    Auto suiteName = @"KYAUserDefaultsKeysTests.LegacyLidClosed";
+    Auto defaults = [[NSUserDefaults alloc] initWithSuiteName:suiteName];
+    [defaults removePersistentDomainForName:suiteName];
+    [defaults setBool:YES forKey:@"info.marcel-dierkes.KeepingYouAwake.KeepAwakeWithLidClosed"];
+
+    XCTAssertNil([defaults objectForKey:KYAUserDefaultsKeyKeepAwakeWithLidClosedService]);
+    XCTAssertFalse([defaults kya_shouldKeepAwakeWithLidClosed]);
+
+    defaults.kya_keepAwakeWithLidClosed = YES;
+    XCTAssertTrue([defaults kya_shouldKeepAwakeWithLidClosed]);
+
+    [defaults removePersistentDomainForName:suiteName];
+}
 
 KYA_GENERATE_BOOL_TEST(isMenuBarIconHighlightDisabled,
                        menuBarIconHighlightDisabled,

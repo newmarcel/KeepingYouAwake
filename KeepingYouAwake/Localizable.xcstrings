@@ -411,6 +411,12 @@
         }
       }
     },
+    "Allow KeepingYouAwake in System Settings" : {
+      "comment" : "Allow KeepingYouAwake in System Settings"
+    },
+    "Allow KeepingYouAwake to run in the background in System Settings under Login Items." : {
+      "comment" : "Allow KeepingYouAwake to run in the background in System Settings under Login Items."
+    },
     "Allow the display to sleep" : {
       "comment" : "Allow the display to sleep",
       "localizations" : {
@@ -966,6 +972,15 @@
         }
       }
     },
+    "Continue" : {
+      "comment" : "Continue"
+    },
+    "Couldn’t set up keeping awake with the lid closed" : {
+      "comment" : "Couldn’t set up keeping awake with the lid closed"
+    },
+    "Deactivate KeepingYouAwake First" : {
+      "comment" : "Deactivate KeepingYouAwake First"
+    },
     "Deactivate when switched to another user account" : {
       "comment" : "Deactivate when switched to another user account",
       "localizations" : {
@@ -1245,6 +1260,9 @@
         }
       }
     },
+    "In Login Items, turn on KeepingYouAwake under “Allow in the Background”. Then turn on “Keep awake with the lid closed” again." : {
+      "comment" : "In Login Items, turn on KeepingYouAwake under “Allow in the Background”. Then turn on “Keep awake with the lid closed” again."
+    },
     "Indefinitely" : {
       "comment" : "Indefinitely",
       "localizations" : {
@@ -1379,6 +1397,18 @@
     "Keep awake with the lid closed" : {
       "comment" : "Keep awake with the lid closed"
     },
+    "Keep this Mac awake with the lid closed?" : {
+      "comment" : "Keep this Mac awake with the lid closed?"
+    },
+    "KeepingYouAwake couldn’t confirm that closing the lid puts your Mac to sleep again." : {
+      "comment" : "KeepingYouAwake couldn’t confirm that closing the lid puts your Mac to sleep again."
+    },
+    "KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual."
+    },
+    "KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual."
+    },
     "OK" : {
       "comment" : "OK",
       "localizations" : {
@@ -1461,6 +1491,9 @@
           }
         }
       }
+    },
+    "Open System Settings" : {
+      "comment" : "Open System Settings"
     },
     "Preventing Sleep" : {
       "comment" : "Preventing Sleep",
@@ -1884,6 +1917,18 @@
         }
       }
     },
+    "Reinstall" : {
+      "comment" : "Reinstall"
+    },
+    "Reinstall Background Service…" : {
+      "comment" : "Reinstall Background Service…"
+    },
+    "Reinstall the Background Service?" : {
+      "comment" : "Reinstall the Background Service?"
+    },
+    "Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again." : {
+      "comment" : "Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again."
+    },
     "Reset Activation Durations" : {
       "comment" : "Reset Activation Durations",
       "localizations" : {
@@ -2217,6 +2262,12 @@
         }
       }
     },
+    "Staying awake with the lid closed" : {
+      "comment" : "Staying awake with the lid closed"
+    },
+    "The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual."
+    },
     "The entered duration is invalid. Please try again." : {
       "comment" : "The entered duration is invalid. Please try again.",
       "localizations" : {
@@ -2419,6 +2470,12 @@
         }
       }
     },
+    "This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac." : {
+      "comment" : "This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac."
+    },
+    "Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings." : {
+      "comment" : "Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings."
+    },
     "Version" : {
       "comment" : "Version",
       "localizations" : {
@@ -2550,6 +2607,12 @@
         }
       }
     },
+    "Waiting to keep awake with the lid closed…" : {
+      "comment" : "Waiting to keep awake with the lid closed…"
+    },
+    "While KeepingYouAwake is active, closing the lid won’t put this Mac to sleep. This power setting applies to the whole Mac and every user account on it: closing the lid puts the Mac to sleep again only after every account using this setting has deactivated KeepingYouAwake.\n\nA closed Mac can get hot, so keep it out of bags and off soft surfaces. Next, an administrator needs to allow KeepingYouAwake to run in the background in System Settings." : {
+      "comment" : "While KeepingYouAwake is active, closing the lid won’t put this Mac to sleep. This power setting applies to the whole Mac and every user account on it: closing the lid puts the Mac to sleep again only after every account using this setting has deactivated KeepingYouAwake.\\n\\nA closed Mac can get hot, so keep it out of bags and off soft surfaces. Next, an administrator needs to allow KeepingYouAwake to run in the background in System Settings."
+    },
     "You can still manually enable sleep mode for your Mac." : {
       "comment" : "You can still manually enable sleep mode for your Mac.",
       "localizations" : {
@@ -2644,6 +2707,12 @@
           }
         }
       }
+    },
+    "Your Mac may sleep when you close the lid" : {
+      "comment" : "Your Mac may sleep when you close the lid"
+    },
+    "Your Mac may stay awake with the lid closed" : {
+      "comment" : "Your Mac may stay awake with the lid closed"
     },
     "Your Mac will automatically go to sleep when unused." : {
       "comment" : "Your Mac will automatically go to sleep when unused.",
