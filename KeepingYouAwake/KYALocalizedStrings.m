@@ -49,15 +49,12 @@
 
 #pragma mark - Keep Awake with the Lid Closed
 
-#define KYA_L10N_LID_CLOSED_PENDING NSLocalizedString(@"Waiting to keep awake with the lid closed…", @"Waiting to keep awake with the lid closed…")
-#define KYA_L10N_LID_CLOSED_ACTIVE NSLocalizedString(@"Staying awake with the lid closed", @"Staying awake with the lid closed")
 #define KYA_L10N_LID_CLOSED_CONSENT_TITLE NSLocalizedString(@"Keep this Mac awake with the lid closed?", @"Keep this Mac awake with the lid closed?")
 #define KYA_L10N_LID_CLOSED_CONSENT_MESSAGE NSLocalizedString(@"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.", @"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.")
 #define KYA_L10N_LID_CLOSED_APPROVAL_TITLE NSLocalizedString(@"Administrator approval needed", @"Administrator approval needed")
 #define KYA_L10N_LID_CLOSED_APPROVAL_MESSAGE NSLocalizedString(@"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.", @"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.")
 
 #define KYA_L10N_REINSTALL NSLocalizedString(@"Reinstall", @"Reinstall")
-#define KYA_L10N_LID_CLOSED_REINSTALL_ELLIPSIS NSLocalizedString(@"Reinstall Background Service…", @"Reinstall Background Service…")
 #define KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_TITLE NSLocalizedString(@"Deactivate KeepingYouAwake First", @"Deactivate KeepingYouAwake First")
 #define KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_MESSAGE NSLocalizedString(@"Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again.", @"Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again.")
 #define KYA_L10N_LID_CLOSED_REINSTALL_TITLE NSLocalizedString(@"Reinstall the Background Service?", @"Reinstall the Background Service?")

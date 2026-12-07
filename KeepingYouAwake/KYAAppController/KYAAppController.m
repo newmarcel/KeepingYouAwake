@@ -34,11 +34,7 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 @property (nonatomic) NSMenu *menu;
 
 // Keep Awake with the Lid Closed
-@property (nonatomic) NSMenuItem *lidClosedMenuItem;
-@property (nonatomic) NSMenuItem *lidClosedSeparatorItem;
-@property (nonatomic) NSMenuItem *lidClosedReinstallMenuItem;
-@property (nonatomic, nullable) NSError *lidClosedError;
-@property (nonatomic, nullable) NSError *lidClosedReleaseError;
+@property (nonatomic) KYALidClosedMenu *lidClosedMenu;
 @end
 
 @implementation KYAAppController
@@ -51,10 +47,10 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
     if(self)
     {
         [self configureStatusItemController];
+        [self configureMainMenu];
         [self configureSleepWakeTimer];
         [self configureEventHandler];
         [self configureUserNotificationCenter];
-        [self configureMainMenu];
 
         Auto center = NSNotificationCenter.defaultCenter;
         [center addObserver:self
@@ -95,18 +91,9 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
     
     self.menu = KYACreateMainMenuWithActivationDurationsSubMenu(menuController.menu);
 
-    Auto lidClosedMenuItem = [[NSMenuItem alloc] initWithTitle:@"" action:nil keyEquivalent:@""];
-    lidClosedMenuItem.target = self;
-    self.lidClosedMenuItem = lidClosedMenuItem;
-    self.lidClosedSeparatorItem = NSMenuItem.separatorItem;
-    self.lidClosedReinstallMenuItem = [[NSMenuItem alloc] initWithTitle:KYA_L10N_LID_CLOSED_REINSTALL_ELLIPSIS
-                                                                  action:@selector(reinstallLidClosedService:)
-                                                           keyEquivalent:@""];
-    self.lidClosedReinstallMenuItem.target = self;
-    [self.menu insertItem:self.lidClosedMenuItem atIndex:0];
-    [self.menu insertItem:self.lidClosedReinstallMenuItem atIndex:1];
-    [self.menu insertItem:self.lidClosedSeparatorItem atIndex:2];
-    [self updateLidClosedMenuItem];
+    self.lidClosedMenu = [[KYALidClosedMenu alloc] initWithMenu:self.menu target:self
+                                            openSettingsAction:@selector(openLidClosedSystemSettings:)
+                                               reinstallAction:@selector(reinstallLidClosedService:)];
 }
 
 #pragma mark - Status Item Controller
@@ -499,8 +486,7 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
     
     [self enableDevicePowerMonitoring];
 
-    self.lidClosedError = nil;
-    [self updateLidClosedMenuItem];
+    [self.lidClosedMenu clearActivationError];
 }
 
 - (void)sleepWakeTimerDidDeactivate:(KYASleepWakeTimer *)sleepWakeTimer
@@ -513,25 +499,12 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 
 - (void)sleepWakeTimerDidChangeLidClosedProtection:(KYASleepWakeTimer *)sleepWakeTimer
 {
-    if(sleepWakeTimer.lidClosedProtection == KYALidClosedProtectionActive)
-    {
-        self.lidClosedError = nil;
-    }
-    [self updateLidClosedMenuItem];
+    self.lidClosedMenu.protection = sleepWakeTimer.lidClosedProtection;
 }
 
 - (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer lidClosedProtectionDidFailWithError:(NSError *)error
 {
-    if([error.domain isEqualToString:KYALidClosedErrorDomain] && error.code == KYALidClosedErrorReleaseFailed)
-    {
-        // A later acquisition does not confirm release of this lease.
-        self.lidClosedReleaseError = error;
-    }
-    else
-    {
-        self.lidClosedError = error;
-    }
-    [self updateLidClosedMenuItem];
+    [self.lidClosedMenu reportError:error];
 
     Auto notification = [KYAUserNotification new];
     notification.identifier = KYALidClosedUserNotificationIdentifier;
@@ -541,45 +514,6 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
 }
 
 #pragma mark - Keep Awake with the Lid Closed
-
-/// Shows whether the activation keeps the Mac awake with the lid closed,
-/// or why it does not.
-- (void)updateLidClosedMenuItem
-{
-    Auto protection = self.sleepWakeTimer.lidClosedProtection;
-    Auto error = self.lidClosedError ?: self.lidClosedReleaseError;
-    Auto item = self.lidClosedMenuItem;
-    item.action = nil;
-    item.toolTip = nil;
-
-    switch(protection)
-    {
-        case KYALidClosedProtectionPending:
-            item.title = KYA_L10N_LID_CLOSED_PENDING;
-            break;
-        case KYALidClosedProtectionActive:
-            item.title = KYA_L10N_LID_CLOSED_ACTIVE;
-            break;
-        case KYALidClosedProtectionOff:
-            item.title = error.localizedDescription ?: @"";
-            item.toolTip = error.localizedRecoverySuggestion;
-            if([error.domain isEqualToString:KYALidClosedErrorDomain] && error.code == KYALidClosedErrorRequiresApproval)
-            {
-                item.action = @selector(openLidClosedSystemSettings:);
-            }
-            break;
-    }
-
-    BOOL hidden = (protection == KYALidClosedProtectionOff && error == nil);
-    item.hidden = hidden;
-    self.lidClosedSeparatorItem.hidden = hidden;
-
-    // Only an approved service that could not be reached may need reinstalling.
-    BOOL unreachable = (protection == KYALidClosedProtectionOff
-                        && [error.domain isEqualToString:KYALidClosedErrorDomain]
-                        && error.code == KYALidClosedErrorAcquireFailed);
-    self.lidClosedReinstallMenuItem.hidden = !unreachable;
-}
 
 - (void)openLidClosedSystemSettings:(id)sender
 {
@@ -617,8 +551,8 @@ static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedI
         AutoWeak weakSelf = self;
         [KYALidClosedService reinstallWithCompletion:^(KYALidClosedApproval approval, NSError *error) {
             Auto strongSelf = weakSelf;
-            strongSelf.lidClosedError = (approval == KYALidClosedApprovalFailed) ? error : nil;
-            [strongSelf updateLidClosedMenuItem];
+            if(approval == KYALidClosedApprovalFailed) { [strongSelf.lidClosedMenu reportError:error]; }
+            else { [strongSelf.lidClosedMenu clearActivationError]; }
 
             switch(approval)
             {

@@ -64,6 +64,13 @@
         "identifier" : "KYASleepWakeTimerTests",
         "name" : "KYASleepWakeTimerTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/KYAStatusItemUI",
+        "identifier" : "KYAStatusItemUITests",
+        "name" : "KYAStatusItemUITests"
+      }
     }
   ],
   "version" : 1

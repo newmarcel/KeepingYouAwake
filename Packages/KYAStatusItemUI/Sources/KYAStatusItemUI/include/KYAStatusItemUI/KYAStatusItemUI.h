@@ -9,3 +9,4 @@
 
 #import <KYAStatusItemUI/KYAStatusItemImageProvider.h>
 #import <KYAStatusItemUI/KYAStatusItemController.h>
+#import <KYAStatusItemUI/KYALidClosedMenu.h>

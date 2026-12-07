@@ -12,13 +12,19 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "KYAApplicationSupport", path: "../KYAApplicationSupport"),
+        .package(name: "KYASleepWakeTimer", path: "../KYASleepWakeTimer"),
     ],
     targets: [
         .target(
             name: "KYAStatusItemUI",
             dependencies: [
-                "KYAApplicationSupport"
+                "KYAApplicationSupport",
+                "KYASleepWakeTimer"
             ]
+        ),
+        .testTarget(
+            name: "KYAStatusItemUITests",
+            dependencies: ["KYAStatusItemUI"]
         ),
     ]
 )
