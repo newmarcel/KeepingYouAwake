@@ -26,10 +26,6 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUEnableInstallerLauncherService</key>
-	<true/>
-	<key>SUEnableDownloaderService</key>
-	<true/>
+	<false/>
 </dict>
 </plist>

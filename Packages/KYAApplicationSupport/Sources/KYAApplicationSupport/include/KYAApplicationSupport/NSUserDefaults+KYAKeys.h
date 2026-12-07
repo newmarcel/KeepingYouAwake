@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 // User Default Keys
 KYA_EXPORT NSString * const KYAUserDefaultsKeyActivateOnLaunch;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyAllowDisplaySleep;
+KYA_EXPORT NSString * const KYAUserDefaultsKeyKeepAwakeWithLidClosed;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyActivateOnExternalDisplayConnectedEnabled;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyDeactivateOnUserSwitchEnabled;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyMenuBarIconHighlightDisabled;
@@ -31,6 +32,10 @@ KYA_EXPORT NSString * const KYAUserDefaultsKeyPreReleaseUpdatesEnabled;
 /// Returns YES if the app should allow the display to sleep while still keeping
 /// the system awake. This exposes the `caffeinate -i` command.
 @property (nonatomic, getter = kya_shouldAllowDisplaySleep) BOOL kya_allowDisplaySleep;
+
+/// Returns YES if the app should keep a MacBook awake with its lid closed.
+/// This sets `pmset disablesleep` through `sudo -n`, which needs a sudoers rule.
+@property (nonatomic, getter = kya_shouldKeepAwakeWithLidClosed) BOOL kya_keepAwakeWithLidClosed;
 
 /// Returns YES if the menu bar icon should not be highlighted on left and right click.
 @property (nonatomic, getter = kya_isMenuBarIconHighlightDisabled) BOOL kya_menuBarIconHighlightDisabled;

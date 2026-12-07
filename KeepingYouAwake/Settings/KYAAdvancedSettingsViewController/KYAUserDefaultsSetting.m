@@ -38,6 +38,8 @@
 
 - (void)setValue:(BOOL)value
 {
+    // Refused: stays off, and the change notification unticks the checkbox.
+    if(value == YES && self.enableHandler && !self.enableHandler()) value = NO;
     [self willChangeValueForKey:@"value"];
     if(value == YES) {
         [NSUserDefaults.standardUserDefaults setBool:value forKey:self.key];

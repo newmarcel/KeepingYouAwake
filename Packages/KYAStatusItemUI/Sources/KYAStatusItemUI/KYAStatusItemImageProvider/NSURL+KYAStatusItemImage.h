@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 BOOL KYACustomIconImageFileExists(NSImageName, BOOL isRetinaIcon);
 
 @interface NSURL (KYAStatusItemImage)
-@property (class, nonatomic, readonly) NSURL *kya_documentsDirectoryURL;
+@property (class, nonatomic, readonly) NSURL *kya_customIconsDirectoryURL;
 
 + (NSURL *)kya_iconImageFileURLWithName:(NSImageName)imageName
                            isRetinaIcon:(BOOL)isRetinaIcon;

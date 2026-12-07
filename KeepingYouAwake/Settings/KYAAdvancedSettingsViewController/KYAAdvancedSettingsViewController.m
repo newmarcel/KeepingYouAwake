@@ -11,6 +11,7 @@
 #import "KYALocalizedStrings.h"
 #import "KYAUserDefaultsSetting.h"
 #import "KYABatteryCapacityThreshold.h"
+#import <KYASleepWakeTimer/KYASleepWakeTimer.h>
 
 @interface KYAAdvancedSettingsViewController ()
 @property (nonatomic) NSArray<KYAUserDefaultsSetting *> *settings;
@@ -52,6 +53,14 @@
     
     [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_QUIT_ON_TIMER_EXPIRATION key:KYAUserDefaultsKeyIsQuitOnTimerExpirationEnabled]];
     [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP key:KYAUserDefaultsKeyAllowDisplaySleep]];
+    Auto lidClosed = [[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_KEEP_AWAKE_WITH_LID_CLOSED key:KYAUserDefaultsKeyKeepAwakeWithLidClosed];
+    lidClosed.enableHandler = ^BOOL{
+        NSError *error = nil;
+        if([KYASleepWakeTimer ensureLidClosedRule:&error]) return YES;
+        if(error) [[NSAlert alertWithError:error] runModal];
+        return NO;
+    };
+    [settings addObject:lidClosed];
     [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_ACTIVATE_ON_EXTERNAL_DISPLAY key:KYAUserDefaultsKeyActivateOnExternalDisplayConnectedEnabled]];
     [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_DEACTIVATE_ON_USER_SWITCH key:KYAUserDefaultsKeyDeactivateOnUserSwitchEnabled]];
     

@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (copy, nonatomic, readonly) NSString *title;
 @property (copy, nonatomic, readonly) NSString *key;
 @property (nonatomic, readwrite) BOOL value;
+/// Runs before the setting turns on; returning NO leaves it off.
+@property (copy, nonatomic, nullable) BOOL (^enableHandler)(void);
 
 - (instancetype)init NS_UNAVAILABLE;
 - (instancetype)initWithTitle:(NSString *)title key:(NSString *)defaultsKey;

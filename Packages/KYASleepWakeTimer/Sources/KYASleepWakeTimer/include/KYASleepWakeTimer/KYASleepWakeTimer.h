@@ -51,6 +51,13 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 /// the fireDate to nil.
 - (void)invalidate;
 
+/// Installs, unless already there, the sudoers rule that lets an activation
+/// run `pmset disablesleep` (the lid closed setting), asking for an
+/// administrator's password in the system dialog. Main thread only.
+/// @param error Set on failure; nil when the user cancelled the dialog.
+/// @return YES once the rule is installed.
++ (BOOL)ensureLidClosedRule:(NSError * _Nullable * _Nullable)error;
+
 @end
 
 @protocol KYASleepWakeTimerDelegate <NSObject>
