@@ -25,7 +25,11 @@ dist-clean:
 	$(RM) -r $(OUTPUT_DIR)
 PHONY: dist-clean
 
-test:
+test-lid-service:
+	sh KYALidService/Tests/run-tests.sh
+.PHONY: test-lid-service
+
+test: test-lid-service
 	@mkdir -p "$(BUILD_DIR)"
 	$(XCODEBUILD) test \
 	-workspace "$(WORKSPACE)" \

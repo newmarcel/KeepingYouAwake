@@ -316,6 +316,9 @@
         }
       }
     },
+    "Administrator approval needed" : {
+      "comment" : "Administrator approval needed"
+    },
     "Afterwards your Mac will automatically go to sleep again when unused." : {
       "comment" : "Afterwards your Mac will automatically go to sleep again when unused.",
       "localizations" : {
@@ -411,6 +414,9 @@
         }
       }
     },
+    "Allow KeepingYouAwake to run in the background in System Settings under Login Items." : {
+      "comment" : "Allow KeepingYouAwake to run in the background in System Settings under Login Items."
+    },
     "Allow the display to sleep" : {
       "comment" : "Allow the display to sleep",
       "localizations" : {
@@ -502,101 +508,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "閉目養神（系統閒置時關閉顯示器）"
-          }
-        }
-      }
-    },
-    "Allowing Sleep" : {
-      "comment" : "Allowing Sleep",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillad vågeblus"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Ruhezustand wird erlaubt"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Να επιτρέπεται η αδράνεια"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir el Reposo"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli lepotila"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mise en veille permise"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "स्लीप की अनुमति दे रहा है"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop consentito"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешение сна"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umožnenie spánku"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uyku moduna izin veriliyor"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозволити сон"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang cho chép Ngủ"
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许休眠"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "咖啡因耗盡"
           }
         }
       }
@@ -966,6 +877,12 @@
         }
       }
     },
+    "Couldn’t set up keeping awake with the lid closed" : {
+      "comment" : "Couldn’t set up keeping awake with the lid closed"
+    },
+    "Deactivate KeepingYouAwake First" : {
+      "comment" : "Deactivate KeepingYouAwake First"
+    },
     "Deactivate when switched to another user account" : {
       "comment" : "Deactivate when switched to another user account",
       "localizations" : {
@@ -1245,6 +1162,9 @@
         }
       }
     },
+    "In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again." : {
+      "comment" : "In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again."
+    },
     "Indefinitely" : {
       "comment" : "Indefinitely",
       "localizations" : {
@@ -1376,6 +1296,119 @@
         }
       }
     },
+    "Keep awake with the lid closed" : {
+      "comment" : "Keep awake with the lid closed"
+    },
+    "Keep this Mac awake with the lid closed?" : {
+      "comment" : "Keep this Mac awake with the lid closed?"
+    },
+    "Keep-awake session ended" : {
+      "comment" : "Notification when this activation ends, even if another account is still keeping the Mac awake.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessionen, der holdt Mac vågen, er slut"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachhaltesitzung beendet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η περίοδος αποτροπής ύπνου έληξε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha terminado la sesión que mantenía el Mac activo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hereilläpitojakso päättyi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La session de maintien en éveil est terminée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac को जगाए रखने का सत्र समाप्त हुआ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sessione che teneva attivo il Mac è terminata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеанс предотвращения сна завершён"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relácia brániaca uspaniu sa skončila"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyanık tutma oturumu sona erdi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеанс запобігання сну завершено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên giữ máy Mac hoạt động đã kết thúc"
+          }
+        },
+        "zh" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止休眠会话已结束"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止睡眠的工作階段已結束"
+          }
+        }
+      }
+    },
+    "KeepingYouAwake couldn’t check the status of its background service. Try activating again." : {
+      "comment" : "KeepingYouAwake couldn’t check the status of its background service. Try activating again."
+    },
+    "KeepingYouAwake couldn’t confirm that closing the lid puts your Mac to sleep again." : {
+      "comment" : "KeepingYouAwake couldn’t confirm that closing the lid puts your Mac to sleep again."
+    },
+    "KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "KeepingYouAwake couldn’t reach its background service. While the lid is open, your Mac stays awake as usual."
+    },
+    "KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "KeepingYouAwake lost the connection to its background service. While the lid is open, your Mac stays awake as usual."
+    },
     "OK" : {
       "comment" : "OK",
       "localizations" : {
@@ -1458,6 +1491,9 @@
           }
         }
       }
+    },
+    "Open System Settings" : {
+      "comment" : "Open System Settings"
     },
     "Preventing Sleep" : {
       "comment" : "Preventing Sleep",
@@ -1881,6 +1917,18 @@
         }
       }
     },
+    "Reinstall" : {
+      "comment" : "Reinstall"
+    },
+    "Reinstall Background Service…" : {
+      "comment" : "Reinstall Background Service…"
+    },
+    "Reinstall the Background Service?" : {
+      "comment" : "Reinstall the Background Service?"
+    },
+    "Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again." : {
+      "comment" : "Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again."
+    },
     "Reset Activation Durations" : {
       "comment" : "Reset Activation Durations",
       "localizations" : {
@@ -2214,6 +2262,12 @@
         }
       }
     },
+    "Staying awake with the lid closed" : {
+      "comment" : "Staying awake with the lid closed"
+    },
+    "The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual." : {
+      "comment" : "The background service couldn’t change the sleep setting. While the lid is open, your Mac stays awake as usual."
+    },
     "The entered duration is invalid. Please try again." : {
       "comment" : "The entered duration is invalid. Please try again.",
       "localizations" : {
@@ -2416,6 +2470,15 @@
         }
       }
     },
+    "This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac." : {
+      "comment" : "This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac."
+    },
+    "Turn On" : {
+      "comment" : "Turn On"
+    },
+    "Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings." : {
+      "comment" : "Turn “Keep awake with the lid closed” off and on again in KeepingYouAwake’s Advanced settings."
+    },
     "Version" : {
       "comment" : "Version",
       "localizations" : {
@@ -2547,6 +2610,9 @@
         }
       }
     },
+    "Waiting to keep awake with the lid closed…" : {
+      "comment" : "Waiting to keep awake with the lid closed…"
+    },
     "You can still manually enable sleep mode for your Mac." : {
       "comment" : "You can still manually enable sleep mode for your Mac.",
       "localizations" : {
@@ -2642,100 +2708,14 @@
         }
       }
     },
-    "Your Mac will automatically go to sleep when unused." : {
-      "comment" : "Your Mac will automatically go to sleep when unused.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din Mac wil automatisk gå i vågeblus når den ikke bruges."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Mac versetzt sich bei Nichtbenutzung selbständig in den Ruhezustand."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το Mac σας θα πέσει σε αδράνεια αυτόματα όταν δεν χρησιμοποιείται"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu Mac pasará automáticamente al modo de reposo cuando no esté en uso."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac siirtyy automaattisesti lepotilaan, jos sitä ei käytetä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre Mac ira automatiquement en veille lorsque non utilisé."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपका Mac अनुपयोग के समय स्वचालित रूप से स्लीप मोड में चला जाएगा।"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo Mac andrà automaticamente in stop quando non usato."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш Mac будет автоматически погружаться в сон при неактивности."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Váš Mac automaticky prejde do režimu spánku pri nepoužívaní."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daha sonra Mac'iniz kullanılmadığında otomatik olarak tekrar uyku moduna geçer."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш Мак засне сам якщо ним не користуватись."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máy Mac của bạn sẽ tự động ngủ khi không dùng đến."
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在闲置时 Mac 会自动休眠。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "系統將於閒置時進入睡眠狀態"
-          }
-        }
-      }
+    "Your Mac may sleep when you close the lid" : {
+      "comment" : "Your Mac may sleep when you close the lid"
+    },
+    "Your Mac may stay awake with the lid closed" : {
+      "comment" : "Your Mac may stay awake with the lid closed"
+    },
+    "Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating." : {
+      "comment" : "Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating."
     }
   },
   "version" : "1.0"

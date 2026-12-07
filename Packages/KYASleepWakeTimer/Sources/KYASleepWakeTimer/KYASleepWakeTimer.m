@@ -7,7 +7,9 @@
 //
 
 #import <KYASleepWakeTimer/KYASleepWakeTimer.h>
+#import "KYALidSession.h"
 #import <KYACommon/KYACommon.h>
+#import "KYALidClosedService+Private.h"
 
 NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
@@ -15,6 +17,9 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 @property (copy, nonatomic, readwrite) NSDate *fireDate;
 @property (nonatomic, readwrite) NSTimeInterval scheduledTimeInterval;
 @property (nonatomic) NSTask *caffeinateTask;
+@property (nonatomic, readwrite) KYALidClosedProtection lidClosedProtection;
+@property (nonatomic, getter=isLidClosedRequested) BOOL lidClosedRequested;
+@property (nonatomic, nullable) KYALidSession *lidSession;
 @property (nonatomic) os_log_t log;
 @end
 
@@ -33,6 +38,15 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
                              queue:nil
                         usingBlock:^(NSNotification *note) {
             [weakSelf invalidate];
+        }];
+
+        // Turning the lid closed setting on or off applies to a running activation
+        self.lidClosedRequested = [self shouldKeepAwakeWithLidClosed];
+        [center addObserverForName:NSUserDefaultsDidChangeNotification
+                            object:nil
+                             queue:NSOperationQueue.mainQueue
+                        usingBlock:^(NSNotification *note) {
+            [weakSelf lidClosedSettingDidChange];
         }];
         
         self.log = KYALogCreateWithCategory("SleepWakeTimer");
@@ -71,6 +85,12 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
     // Spawn caffeinate
     [self spawnCaffeinateTaskForTimeInterval:timeInterval];
+
+    // Re-scheduling keeps the lease of the running activation
+    if(self.lidSession == nil && [self shouldKeepAwakeWithLidClosed])
+    {
+        [self beginLidSession];
+    }
 }
 
 - (void)invalidate
@@ -113,6 +133,11 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     [arguments addObject:[NSString stringWithFormat:@"-w %i",
                           NSProcessInfo.processInfo.processIdentifier]];
 
+    // A re-scheduled activation replaces the running task
+    Auto previousTask = self.caffeinateTask;
+    previousTask.terminationHandler = nil;
+    [previousTask terminate];
+
     [self willChangeValueForKey:@"scheduled"];
     self.caffeinateTask = [NSTask launchedTaskWithLaunchPath:@"/usr/bin/caffeinate"
                                                    arguments:[arguments copy]];
@@ -120,7 +145,11 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     // Termination Handler
     AutoWeak weakSelf = self;
     self.caffeinateTask.terminationHandler = ^(NSTask *task) {
-        [weakSelf terminateWithForce:NO];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            Auto strongSelf = weakSelf;
+            if(strongSelf.caffeinateTask != task) { return; }
+            [strongSelf terminateWithForce:NO];
+        });
     };
     [self didChangeValueForKey:@"scheduled"];
 }
@@ -135,6 +164,8 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
 - (void)terminateWithForce:(BOOL)forcedTermination
 {
+    [self endLidSession];
+
     [self willChangeValueForKey:@"scheduled"];
     self.caffeinateTask = nil;
     self.scheduledTimeInterval = KYASleepWakeTimeIntervalIndefinite;
@@ -158,6 +189,112 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     });
     
     os_log(self.log, "%{public}@ did deactivate.", self);
+}
+
+#pragma mark - Lid Closed Handling
+
+- (BOOL)shouldKeepAwakeWithLidClosed
+{
+    return KYALidClosedService.isSupported && [NSUserDefaults.standardUserDefaults kya_shouldKeepAwakeWithLidClosed];
+}
+
+- (void)lidClosedSettingDidChange
+{
+    BOOL requested = [self shouldKeepAwakeWithLidClosed];
+    if(requested == [self isLidClosedRequested]) { return; }
+    self.lidClosedRequested = requested;
+
+    if([self isScheduled] == NO) { return; }
+
+    if(requested)
+    {
+        [self beginLidSession];
+    }
+    else
+    {
+        // Ends only this activation's lease; other activations keep theirs.
+        [self endLidSession];
+    }
+}
+
+- (void)beginLidSession
+{
+    if(@available(macOS 13.0, *))
+    {
+        AutoWeak weakSelf = self;
+        Auto session = [[KYALidSession alloc] initWithConnectionFactory:^NSXPCConnection *(NSError **error) {
+            return [KYALidClosedService makeConnectionWithError:error];
+        } eventHandler:^(KYALidSession *session, KYALidSessionEvent event, NSError *error) {
+            [weakSelf lidSession:session didReportEvent:event error:error];
+        }];
+
+        [self endLidSession];
+        self.lidSession = session;
+        self.lidClosedProtection = KYALidClosedProtectionPending;
+        [session acquire];
+    }
+}
+
+- (void)endLidSession
+{
+    Auto session = self.lidSession;
+    if(session == nil) { return; }
+
+    self.lidSession = nil;
+    self.lidClosedProtection = KYALidClosedProtectionOff;
+    [session releaseLease];
+}
+
+- (void)lidSession:(KYALidSession *)session didReportEvent:(KYALidSessionEvent)event error:(NSError *)error
+{
+    // Only the current session changes the protection; a replaced one
+    // still reports a failed release.
+    BOOL isCurrent = (session == self.lidSession);
+    switch(event)
+    {
+        case KYALidSessionEventAcquired:
+            if(isCurrent)
+            {
+                self.lidClosedProtection = KYALidClosedProtectionActive;
+            }
+            break;
+        case KYALidSessionEventFailed:
+            if(isCurrent)
+            {
+                self.lidSession = nil;
+                self.lidClosedProtection = KYALidClosedProtectionOff;
+                [self reportLidClosedError:error];
+            }
+            break;
+        case KYALidSessionEventReleaseFailed:
+            [self reportLidClosedError:error];
+            break;
+        case KYALidSessionEventReleased:
+            break;
+    }
+}
+
+- (void)setLidClosedProtection:(KYALidClosedProtection)lidClosedProtection
+{
+    if(_lidClosedProtection == lidClosedProtection) { return; }
+    _lidClosedProtection = lidClosedProtection;
+
+    Auto delegate = self.delegate;
+    if([delegate respondsToSelector:@selector(sleepWakeTimerDidChangeLidClosedProtection:)])
+    {
+        [delegate sleepWakeTimerDidChangeLidClosedProtection:self];
+    }
+}
+
+- (void)reportLidClosedError:(NSError *)error
+{
+    os_log_error(self.log, "%{public}@ lid closed error: %{public}@", self, error);
+
+    Auto delegate = self.delegate;
+    if([delegate respondsToSelector:@selector(sleepWakeTimer:lidClosedProtectionDidFailWithError:)])
+    {
+        [delegate sleepWakeTimer:self lidClosedProtectionDidFailWithError:error];
+    }
 }
 
 @end

@@ -9,12 +9,26 @@
 #import <Foundation/Foundation.h>
 #import <KYAApplicationSupport/KYAApplicationSupport.h>
 #import <KYACommon/KYAExport.h>
+#import <KYASleepWakeTimer/KYALidClosedService.h>
+#import <KYASleepWakeTimer/KYALidSessionProtocol.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 KYA_EXPORT NSTimeInterval const KYASleepWakeTimeIntervalIndefinite;
 
 typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
+
+typedef NS_ENUM(NSInteger, KYALidClosedProtection)
+{
+    /// The activation does not keep the Mac awake with the lid closed.
+    KYALidClosedProtectionOff = 0,
+
+    /// Requested from the lid service, but not acknowledged yet.
+    KYALidClosedProtectionPending,
+
+    /// The lid service acknowledged it: the Mac stays awake with the lid closed.
+    KYALidClosedProtectionActive,
+};
 
 @protocol KYASleepWakeTimerDelegate;
 
@@ -33,6 +47,12 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 
 /// Returns YES if a task is scheduled and running.
 @property (readonly, nonatomic, getter=isScheduled) BOOL scheduled;
+
+/// Whether the current activation keeps the Mac awake with the lid closed.
+///
+/// Requested on activation when the lid closed setting is on and
+/// `KYALidClosedService.isSupported`. Main thread only.
+@property (nonatomic, readonly) KYALidClosedProtection lidClosedProtection;
 
 /// An optional completion block when the task finishes at the fireDate
 /// or when invalidate is called manually.
@@ -63,6 +83,16 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 /// The sleep wake timer did deactivate.
 /// @param sleepWakeTimer The delegating sleep wake timer
 - (void)sleepWakeTimerDidDeactivate:(KYASleepWakeTimer *)sleepWakeTimer;
+
+/// The sleep wake timer's `lidClosedProtection` changed.
+/// @param sleepWakeTimer The delegating sleep wake timer
+- (void)sleepWakeTimerDidChangeLidClosedProtection:(KYASleepWakeTimer *)sleepWakeTimer;
+
+/// Keeping the Mac awake with the lid closed failed, was lost or its
+/// release was not confirmed. Normal activation is not affected.
+/// @param sleepWakeTimer The delegating sleep wake timer
+/// @param error An error in `KYALidClosedErrorDomain`
+- (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer lidClosedProtectionDidFailWithError:(NSError *)error;
 @end
 
 NS_ASSUME_NONNULL_END

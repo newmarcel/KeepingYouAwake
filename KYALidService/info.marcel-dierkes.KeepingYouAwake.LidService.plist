@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>info.marcel-dierkes.KeepingYouAwake.LidService</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/KYALidService</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>info.marcel-dierkes.KeepingYouAwake</string>
+	</array>
+	<key>MachServices</key>
+	<dict>
+		<key>info.marcel-dierkes.KeepingYouAwake.LidService</key>
+		<true/>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+</dict>
+</plist>

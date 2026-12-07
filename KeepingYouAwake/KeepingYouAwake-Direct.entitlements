@@ -6,6 +6,7 @@
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spks</string>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spki</string>
+		<string>info.marcel-dierkes.KeepingYouAwake.LidService</string>
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>

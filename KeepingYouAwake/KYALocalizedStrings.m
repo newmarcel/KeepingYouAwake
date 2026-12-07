@@ -13,6 +13,8 @@
 #define KYA_L10N_OK NSLocalizedString(@"OK", @"OK")
 #define KYA_L10N_CANCEL NSLocalizedString(@"Cancel", @"Cancel")
 #define KYA_L10N_DEFAULT NSLocalizedString(@"Default", @"Default")
+#define KYA_L10N_TURN_ON NSLocalizedString(@"Turn On", @"Turn On")
+#define KYA_L10N_OPEN_SYSTEM_SETTINGS NSLocalizedString(@"Open System Settings", @"Open System Settings")
 
 #pragma mark - Main Menu
 
@@ -43,14 +45,26 @@
 
 #define KYA_L10N_PREVENTING_SLEEP_FOR_TIME_BODY_TEXT NSLocalizedString(@"Afterwards your Mac will automatically go to sleep again when unused.", @"Afterwards your Mac will automatically go to sleep again when unused.")
 
-#define KYA_L10N_ALLOWING_SLEEP_TITLE NSLocalizedString(@"Allowing Sleep", @"Allowing Sleep")
+#define KYA_L10N_ACTIVATION_ENDED_TITLE NSLocalizedString(@"Keep-awake session ended", @"Notification when this activation ends, even if another account is still keeping the Mac awake.")
 
-#define KYA_L10N_ALLOWING_SLEEP_BODY_TEXT NSLocalizedString(@"Your Mac will automatically go to sleep when unused.", @"Your Mac will automatically go to sleep when unused.")
+#pragma mark - Keep Awake with the Lid Closed
+
+#define KYA_L10N_LID_CLOSED_CONSENT_TITLE NSLocalizedString(@"Keep this Mac awake with the lid closed?", @"Keep this Mac awake with the lid closed?")
+#define KYA_L10N_LID_CLOSED_CONSENT_MESSAGE NSLocalizedString(@"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.", @"Your Mac stays awake while anyone is using this feature. Keep it on a hard surface and out of bags to prevent overheating.")
+#define KYA_L10N_LID_CLOSED_APPROVAL_TITLE NSLocalizedString(@"Administrator approval needed", @"Administrator approval needed")
+#define KYA_L10N_LID_CLOSED_APPROVAL_MESSAGE NSLocalizedString(@"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.", @"In Login Items, allow KeepingYouAwake to run in the background. Then come back and turn this setting on again.")
+
+#define KYA_L10N_REINSTALL NSLocalizedString(@"Reinstall", @"Reinstall")
+#define KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_TITLE NSLocalizedString(@"Deactivate KeepingYouAwake First", @"Deactivate KeepingYouAwake First")
+#define KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_MESSAGE NSLocalizedString(@"Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again.", @"Reinstalling stops the background service. Deactivate KeepingYouAwake, then try again.")
+#define KYA_L10N_LID_CLOSED_REINSTALL_TITLE NSLocalizedString(@"Reinstall the Background Service?", @"Reinstall the Background Service?")
+#define KYA_L10N_LID_CLOSED_REINSTALL_MESSAGE NSLocalizedString(@"This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac.", @"This stops the background service right away. Before you continue, deactivate KeepingYouAwake in every user account on this Mac.")
 
 #pragma mark - Settings
 
 #define KYA_L10N_QUIT_ON_TIMER_EXPIRATION NSLocalizedString(@"Quit when activation duration is over", @"Quit when activation duration is over")
 #define KYA_L10N_ALLOW_DISPLAY_SLEEP NSLocalizedString(@"Allow the display to sleep", @"Allow the display to sleep")
+#define KYA_L10N_KEEP_AWAKE_WITH_LID_CLOSED NSLocalizedString(@"Keep awake with the lid closed", @"Keep awake with the lid closed")
 #define KYA_L10N_ACTIVATE_ON_EXTERNAL_DISPLAY NSLocalizedString(@"Activate when an external display is connected", @"Activate when an external display is connected")
 #define KYA_L10N_DEACTIVATE_ON_USER_SWITCH NSLocalizedString(@"Deactivate when switched to another user account", @"Deactivate when switched to another user account")
 #define KYA_L10N_DURATIONS_ALERT_REALLY_RESET_TITLE NSLocalizedString(@"Reset Activation Durations", @"Reset Activation Durations")

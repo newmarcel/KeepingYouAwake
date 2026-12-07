@@ -18,6 +18,8 @@
 #define KYA_MINUTES(m) (m * 60.0f)
 #define KYA_HOURS(h) (h * 3600.0f)
 
+static NSString * const KYALidClosedUserNotificationIdentifier = @"KYALidClosedIdentifier";
+
 @interface KYAAppController () <KYAStatusItemControllerDataSource, KYAStatusItemControllerDelegate, KYAActivationDurationsMenuControllerDelegate, KYASleepWakeTimerDelegate>
 @property (nonatomic, readwrite) KYASleepWakeTimer *sleepWakeTimer;
 @property (nonatomic, readwrite) KYAStatusItemController *statusItemController;
@@ -30,6 +32,9 @@
 
 // Menu
 @property (nonatomic) NSMenu *menu;
+
+// Keep Awake with the Lid Closed
+@property (nonatomic) KYALidClosedMenu *lidClosedMenu;
 @end
 
 @implementation KYAAppController
@@ -42,10 +47,10 @@
     if(self)
     {
         [self configureStatusItemController];
+        [self configureMainMenu];
         [self configureSleepWakeTimer];
         [self configureEventHandler];
         [self configureUserNotificationCenter];
-        [self configureMainMenu];
 
         Auto center = NSNotificationCenter.defaultCenter;
         [center addObserver:self
@@ -85,6 +90,10 @@
     self.menuController = menuController;
     
     self.menu = KYACreateMainMenuWithActivationDurationsSubMenu(menuController.menu);
+
+    self.lidClosedMenu = [[KYALidClosedMenu alloc] initWithMenu:self.menu target:self
+                                            openSettingsAction:@selector(openLidClosedSystemSettings:)
+                                               reinstallAction:@selector(reinstallLidClosedService:)];
 }
 
 #pragma mark - Status Item Controller
@@ -476,6 +485,8 @@
     self.statusItemController.appearance = KYAStatusItemAppearanceActive;
     
     [self enableDevicePowerMonitoring];
+
+    [self.lidClosedMenu clearActivationError];
 }
 
 - (void)sleepWakeTimerDidDeactivate:(KYASleepWakeTimer *)sleepWakeTimer
@@ -484,6 +495,91 @@
     self.statusItemController.appearance = KYAStatusItemAppearanceInactive;
     
     [self disableDevicePowerMonitoring];
+}
+
+- (void)sleepWakeTimerDidChangeLidClosedProtection:(KYASleepWakeTimer *)sleepWakeTimer
+{
+    self.lidClosedMenu.protection = sleepWakeTimer.lidClosedProtection;
+}
+
+- (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer lidClosedProtectionDidFailWithError:(NSError *)error
+{
+    [self.lidClosedMenu reportError:error];
+
+    Auto notification = [KYAUserNotification new];
+    notification.identifier = KYALidClosedUserNotificationIdentifier;
+    notification.title = error.localizedDescription;
+    notification.bodyText = error.localizedRecoverySuggestion;
+    [KYAUserNotificationCenter.sharedCenter postNotification:notification];
+}
+
+#pragma mark - Keep Awake with the Lid Closed
+
+- (void)openLidClosedSystemSettings:(id)sender
+{
+    if(@available(macOS 13.0, *))
+    {
+        [KYALidClosedService openSystemSettings];
+    }
+}
+
+- (void)reinstallLidClosedService:(id)sender
+{
+    if(@available(macOS 13.0, *))
+    {
+        [self activateApplication];
+
+        // Reinstalling stops the service for everyone, so this account must not rely on it.
+        if([self.sleepWakeTimer isScheduled])
+        {
+            Auto alert = [NSAlert new];
+            alert.messageText = KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_TITLE;
+            alert.informativeText = KYA_L10N_LID_CLOSED_DEACTIVATE_FIRST_MESSAGE;
+            [alert runModal];
+            return;
+        }
+
+        Auto alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleWarning;
+        alert.messageText = KYA_L10N_LID_CLOSED_REINSTALL_TITLE;
+        alert.informativeText = KYA_L10N_LID_CLOSED_REINSTALL_MESSAGE;
+        Auto reinstallButton = [alert addButtonWithTitle:KYA_L10N_REINSTALL];
+        reinstallButton.tag = NSModalResponseOK;
+        [alert addButtonWithTitle:KYA_L10N_CANCEL];
+        if([alert runModal] != NSModalResponseOK) { return; }
+
+        AutoWeak weakSelf = self;
+        [KYALidClosedService reinstallWithCompletion:^(KYALidClosedApproval approval, NSError *error) {
+            Auto strongSelf = weakSelf;
+            if(approval == KYALidClosedApprovalFailed) { [strongSelf.lidClosedMenu reportError:error]; }
+            else { [strongSelf.lidClosedMenu clearActivationError]; }
+
+            switch(approval)
+            {
+                case KYALidClosedApprovalApproved:
+                    break;
+                case KYALidClosedApprovalRequired:
+                    [KYALidClosedService openSystemSettings];
+                    break;
+                case KYALidClosedApprovalFailed:
+                    [strongSelf activateApplication];
+                    [[NSAlert alertWithError:error] runModal];
+                    break;
+            }
+        }];
+    }
+}
+
+- (void)activateApplication
+{
+    if(@available(macOS 14.0, *))
+    {
+        [NSApplication.sharedApplication activate];
+    }
+    else
+    {
+        [NSApplication.sharedApplication activateIgnoringOtherApps:YES];
+    }
 }
 
 @end
