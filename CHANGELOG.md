@@ -11,6 +11,7 @@
 	- *Thank you [9demaio1964](https://github.com/9demaio1964)!*
 - updated the Korean translations ([#245](https://github.com/newmarcel/KeepingYouAwake/pull/245))
 	- *Thank you [wplong11](https://github.com/wplong11)!*
+- updated the Sparkle update framework to v2.11.0
 
 ### v1.6.8 (2025-09-12)
 
