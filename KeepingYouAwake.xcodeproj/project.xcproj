@@ -1,0 +1,511 @@
+{
+  "organization": "Marcel Dierkes",
+  "class-prefix": "KYA",
+  "default-configuration": "Release",
+  "configurations": [
+    { "name": "Debug", "file": "KeepingYouAwake/Other…/Configuration.xcconfig" },
+    { "name": "Release", "file": "KeepingYouAwake/Other…/Configuration.xcconfig" },
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+      "da",
+      "de",
+      "el",
+      "es",
+      "fi",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "sk",
+      "tr",
+      "uk",
+      "vi",
+      "zh",
+      "zh-Hant",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/sparkle-project/Sparkle",
+      "version": {
+        "up-to-next-major-version": "2.0.0",
+      },
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "path": "KeepingYouAwake",
+      "children": [
+        { "path": "KYALocalizedStrings.h" },
+        {
+          "path": "KYALocalizedStrings.m",
+          "encoding": "utf8",
+          "target-membership": [
+            "KeepingYouAwake/compile-sources",
+            "KeepingYouAwake (Direct)/compile-sources",
+          ],
+        }, {
+          "kind": "folder",
+          "path": "KYAAppController",
+          "membership-exceptions": [
+            {
+              "target": "KeepingYouAwake",
+              "inclusions": [
+                "KYAAppController.m",
+                "KYAAppDelegate.m",
+              ],
+            }, {
+              "target": "KeepingYouAwake (Direct)",
+              "inclusions": [
+                "KYAAppController.m",
+                "KYAAppDelegate.m",
+              ],
+            },
+          ],
+        }, {
+          "kind": "folder",
+          "path": "KYAMainMenu",
+          "membership-exceptions": [
+            {
+              "target": "KeepingYouAwake",
+              "inclusions": [
+                "KYAMainMenu.m",
+              ],
+            }, {
+              "target": "KeepingYouAwake (Direct)",
+              "inclusions": [
+                "KYAMainMenu.m",
+              ],
+            },
+          ],
+        }, {
+          "kind": "folder",
+          "path": "KYAActivationDurationsMenuController",
+          "membership-exceptions": [
+            {
+              "target": "KeepingYouAwake",
+              "inclusions": [
+                "KYAActivationDuration+KYALocalizedTitle.m",
+                "KYAActivationDurationsMenuController.m",
+              ],
+            }, {
+              "target": "KeepingYouAwake (Direct)",
+              "inclusions": [
+                "KYAActivationDuration+KYALocalizedTitle.m",
+                "KYAActivationDurationsMenuController.m",
+              ],
+            },
+          ],
+        }, {
+          "kind": "folder",
+          "path": "KYAActivationUserNotification",
+          "membership-exceptions": [
+            {
+              "target": "KeepingYouAwake",
+              "inclusions": [
+                "KYAActivationUserNotification.m",
+              ],
+            }, {
+              "target": "KeepingYouAwake (Direct)",
+              "inclusions": [
+                "KYAActivationUserNotification.m",
+              ],
+            },
+          ],
+        }, {
+          "kind": "folder",
+          "path": "KYAAppUpdater",
+          "membership-exceptions": [
+            {
+              "target": "KeepingYouAwake",
+              "inclusions": [
+                "KYAAppUpdater.m",
+              ],
+            }, {
+              "target": "KeepingYouAwake (Direct)",
+              "inclusions": [
+                "KYAAppUpdater.m",
+              ],
+            },
+          ],
+        },
+        { "kind": "folder", "path": "Settings", "target-membership": [ "KeepingYouAwake", "KeepingYouAwake (Direct)" ] },
+        {
+          "kind": "group",
+          "name": "Other…",
+          "children": [
+            {
+              "path": "AppIcon.icon",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            }, {
+              "path": "Assets.xcassets",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            },
+            { "path": "<PROJECT>/Configuration.xcconfig" },
+            {
+              "path": "container-migration.plist",
+              "encoding": "utf8",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            }, {
+              "path": "<PROJECT>/Credits.rtf",
+              "encoding": "utf8",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            },
+            { "path": "Info.plist" },
+            { "path": "KeepingYouAwake-Direct.entitlements" },
+            { "path": "KeepingYouAwake.entitlements" },
+            {
+              "path": "Localizable.xcstrings",
+              "encoding": "utf8",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            }, {
+              "path": "main.m",
+              "target-membership": [
+                "KeepingYouAwake/compile-sources",
+                "KeepingYouAwake (Direct)/compile-sources",
+              ],
+            }, {
+              "path": "MainMenu.xib",
+              "encoding": "utf8",
+              "target-membership": [
+                "KeepingYouAwake/resources",
+                "KeepingYouAwake (Direct)/resources",
+              ],
+            },
+            { "path": "DefaultTestPlan.xctestplan" },
+            { "path": "SanitizerTestPlan.xctestplan" },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "KYALauncher",
+      "children": [
+        { "path": "KYAAppDelegate.h", "encoding": "utf8" },
+        { "path": "KYAAppDelegate.m", "encoding": "utf8", "target-membership": [ "KeepingYouAwake Launcher/compile-sources" ] },
+        { "path": "main.m", "target-membership": [ "KeepingYouAwake Launcher/compile-sources" ] },
+        { "path": "MainMenu.xib", "encoding": "utf8", "target-membership": [ "KeepingYouAwake Launcher/resources" ] },
+        { "path": "AppIcon.icon", "target-membership": [ "KeepingYouAwake Launcher/resources" ] },
+        { "path": "Info.plist" },
+        { "path": "KYALauncher.entitlements" },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/KeepingYouAwake.app", "id": "DA637B3919F14693004C8838", "type": "wrapper.application", "index": false },
+        {
+          "path": "<PRODUCTS>/KeepingYouAwake Launcher.app",
+          "id": "DA658E6B21CE907B0049F4C1",
+          "type": "wrapper.application",
+          "index": false,
+          "target-membership": [
+            { "build-phase": "KeepingYouAwake/copy/Embed Launcher", "header-preservation": "remove-on-copy" },
+            { "build-phase": "KeepingYouAwake (Direct)/copy/Embed Launcher", "header-preservation": "remove-on-copy" },
+          ],
+        },
+        { "path": "<PRODUCTS>/KeepingYouAwake.app", "id": "DAD3CF8F271186720006CA14", "type": "wrapper.application", "index": false },
+      ],
+    },
+    { "kind": "group", "name": "Frameworks" },
+  ],
+  "targets": [
+    {
+      "name": "KeepingYouAwake",
+      "id": "DA637B3819F14693004C8838",
+      "product": "id:DA637B3919F14693004C8838",
+      "product-type": "application",
+      "dependencies": [
+        "KeepingYouAwake Launcher",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Frameworks",
+          "bundle-base-path": "frameworks-directory",
+        }, {
+          "kind": "copy",
+          "name": "Embed Launcher",
+          "bundle-base-path": "root",
+          "relative-path": "Contents/Library/LoginItems",
+        },
+      ],
+      "package-product-members": [
+        {
+          "product-name": "KYAActivationDurations",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAApplicationEvents",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAApplicationSupport",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYACommon",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYADeviceInfo",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYASleepWakeTimer",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAStatusItemUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAUserNotifications",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "CODE_SIGN_ENTITLEMENTS": "KeepingYouAwake/KeepingYouAwake.entitlements",
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release]": "NO",
+        "CODE_SIGN_STYLE": "Automatic",
+        "COMBINE_HIDPI_IMAGES": "YES",
+        "DEAD_CODE_STRIPPING": "YES",
+        "DEVELOPMENT_TEAM": "5KESHV9W85",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "INFOPLIST_FILE": "KeepingYouAwake/Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "OTHER_CODE_SIGN_FLAGS[config=Release]": "$(inherited) --timestamp",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+      },
+    }, {
+      "name": "KeepingYouAwake (Direct)",
+      "id": "DAD3CF56271186720006CA14",
+      "product": "id:DAD3CF8F271186720006CA14",
+      "product-type": "application",
+      "dependencies": [
+        "KeepingYouAwake Launcher",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Frameworks",
+          "bundle-base-path": "frameworks-directory",
+        }, {
+          "kind": "copy",
+          "name": "Embed Launcher",
+          "bundle-base-path": "root",
+          "relative-path": "Contents/Library/LoginItems",
+        },
+      ],
+      "package-product-members": [
+        {
+          "product-name": "KYAActivationDurations",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAApplicationEvents",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAApplicationSupport",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYACommon",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYADeviceInfo",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYASleepWakeTimer",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAStatusItemUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "KYAUserNotifications",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Sparkle",
+          "product-name": "Sparkle",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "CODE_SIGN_ENTITLEMENTS": "KeepingYouAwake/KeepingYouAwake-Direct.entitlements",
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release]": "NO",
+        "CODE_SIGN_STYLE": "Automatic",
+        "COMBINE_HIDPI_IMAGES": "YES",
+        "DEAD_CODE_STRIPPING": "YES",
+        "DEVELOPMENT_TEAM": "5KESHV9W85",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+          "DEBUG=1",
+          "KYA_APP_UPDATER_ENABLED=1",
+          "$(inherited)",
+        ],
+        "GCC_PREPROCESSOR_DEFINITIONS[config=Release]": [
+          "KYA_APP_UPDATER_ENABLED=1",
+          "$(inherited)",
+        ],
+        "INFOPLIST_FILE": "KeepingYouAwake/Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "LOCALIZATION_EXPORT_SUPPORTED": "NO",
+        "OTHER_CODE_SIGN_FLAGS[config=Release]": "$(inherited) --timestamp",
+        "PRODUCT_NAME": "KeepingYouAwake",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+      },
+    }, {
+      "name": "KeepingYouAwake Launcher",
+      "id": "DA658E6A21CE907B0049F4C1",
+      "product": "Products/KeepingYouAwake Launcher.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "CLANG_ANALYZER_NONNULL": "YES",
+        "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+        "CLANG_ENABLE_OBJC_WEAK": "YES",
+        "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+        "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+        "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+        "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+        "CODE_SIGN_ENTITLEMENTS": "KYALauncher/KYALauncher.entitlements",
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release]": "NO",
+        "CODE_SIGN_STYLE": "Automatic",
+        "COMBINE_HIDPI_IMAGES": "YES",
+        "COPY_PHASE_STRIP[config=Release]": "NO",
+        "DEAD_CODE_STRIPPING": "YES",
+        "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
+        "DEVELOPMENT_TEAM": "5KESHV9W85",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "INFOPLIST_FILE": "KYALauncher/Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
+        "MTL_FAST_MATH": "YES",
+        "OTHER_CODE_SIGN_FLAGS[config=Release]": "$(inherited) --timestamp",
+        "PRODUCT_BUNDLE_IDENTIFIER": "info.marcel-dierkes.KeepingYouAwake.Launcher",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SKIP_INSTALL": "YES",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CLANG_ANALYZER_LOCALIZABILITY_EMPTY_CONTEXT": "YES",
+    "CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED": "YES",
+    "CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER": "YES",
+    "CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND": "YES",
+    "CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY": "YES",
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++23",
+    "CLANG_CXX_LIBRARY": "libc++",
+    "CLANG_ENABLE_MODULES": "YES",
+    "CLANG_ENABLE_OBJC_ARC": "YES",
+    "CLANG_WARN_ASSIGN_ENUM": "YES",
+    "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+    "CLANG_WARN_BOOL_CONVERSION": "YES",
+    "CLANG_WARN_COMMA": "YES",
+    "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+    "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+    "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+    "CLANG_WARN_EMPTY_BODY": "YES",
+    "CLANG_WARN_ENUM_CONVERSION": "YES",
+    "CLANG_WARN_IMPLICIT_SIGN_CONVERSION": "YES",
+    "CLANG_WARN_INFINITE_RECURSION": "YES",
+    "CLANG_WARN_INT_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_EXPLICIT_OWNERSHIP_TYPE": "YES",
+    "CLANG_WARN_OBJC_IMPLICIT_ATOMIC_PROPERTIES": "YES",
+    "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+    "CLANG_WARN_OBJC_REPEATED_USE_OF_WEAK": "YES",
+    "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+    "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+    "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+    "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+    "CLANG_WARN_SUSPICIOUS_IMPLICIT_CONVERSION": "YES",
+    "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+    "CLANG_WARN_UNREACHABLE_CODE": "YES",
+    "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+    "CODE_SIGN_IDENTITY": "Mac Developer",
+    "COPY_PHASE_STRIP[config=Debug]": "NO",
+    "COPY_PHASE_STRIP[config=Release]": "YES",
+    "DEAD_CODE_STRIPPING": "YES",
+    "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
+    "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
+    "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+    "ENABLE_TESTABILITY[config=Debug]": "YES",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
+    "GCC_C_LANGUAGE_STANDARD": "gnu23",
+    "GCC_DYNAMIC_NO_PIC[config=Debug]": "NO",
+    "GCC_NO_COMMON_BLOCKS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+      "DEBUG=1",
+      "$(inherited)",
+    ],
+    "GCC_SYMBOLS_PRIVATE_EXTERN[config=Debug]": "NO",
+    "GCC_TREAT_IMPLICIT_FUNCTION_DECLARATIONS_AS_ERRORS": "YES",
+    "GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS": "YES",
+    "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+    "GCC_WARN_ABOUT_MISSING_NEWLINE": "YES",
+    "GCC_WARN_ABOUT_MISSING_PROTOTYPES": "YES",
+    "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+    "GCC_WARN_INITIALIZER_NOT_FULLY_BRACKETED": "YES",
+    "GCC_WARN_SIGN_COMPARE": "YES",
+    "GCC_WARN_STRICT_SELECTOR_MATCH": "YES",
+    "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+    "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
+    "MTL_ENABLE_DEBUG_INFO[config=Debug]": "YES",
+    "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
+    "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
+    "OTHER_LDFLAGS": "-Wl,-rpath,@loader_path/../Frameworks",
+    "SDKROOT": "macosx",
+  },
+  "last-upgrade": "27.3",
+}
