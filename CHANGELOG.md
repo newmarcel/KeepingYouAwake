@@ -5,6 +5,12 @@
 ### v1.6.9
 
 - raised minimum deployment target to macOS 12 _(sadly, this is an external requirement by Apple's Xcode developer tools)_
+- updated the Chinese translations ([#238](https://github.com/newmarcel/KeepingYouAwake/issues/238))
+	- *Thank you [PrintNow](https://github.com/PrintNow)!*
+- updated the Japanese translations ([#268](https://github.com/newmarcel/KeepingYouAwake/pull/268))
+	- *Thank you [9demaio1964](https://github.com/9demaio1964)!*
+- updated the Korean translations ([#245](https://github.com/newmarcel/KeepingYouAwake/pull/245))
+	- *Thank you [wplong11](https://github.com/wplong11)!*
 
 ### v1.6.8 (2025-09-12)
 

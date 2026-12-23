@@ -1,8 +1,10 @@
 # KeepingYouAwake
 
-KeepingYouAwake is a small menu bar utility for macOS *(Version 10.13 and newer)* that can prevent your Mac from entering sleep mode for a predefined duration or as long as it is activated.
+KeepingYouAwake is a small menu bar utility for macOS *(Version 12.0 and newer)* that can prevent your Mac from entering sleep mode for a predefined duration or as long as it is activated.
 
 https://keepingyouawake.app/
+
+ > ⚠️ Please note, pull requests are currently limited to previous contributors. If you intent to add anything substantial, please get in touch via [email](mailto:marcel.dierkes@gmail.com).
 
 ## Installation
 
@@ -32,7 +34,7 @@ This utility will not harm your Mac because it is based on an official command l
 
 - [Version 1.6.8](https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.6.8) is the last release that supports macOS Big Sur and older (11.0, 10.15, 10.14, 10.13)
 - [Version 1.6.2](https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.6.2) is the last release that supports macOS Sierra (10.12)
-- [Version 1.5.2](https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.5.2) is the last release that supports macOS Yosemite (10.10) and El Capitan (10.11)
+- [Version 1.5.2](https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.5.2) is the last release that supports macOS El Capitan (10.11) and Yosemite (10.10)
 
 ## Contribution Guidelines
 
