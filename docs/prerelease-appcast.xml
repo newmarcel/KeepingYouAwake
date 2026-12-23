@@ -6,6 +6,14 @@
 		<description>The most recent changes for KeepingYouAwake.</description>
 		<language>en</language>
 		<item>
+			<title><![CDATA[Version 1.6.9beta1: Minimum Requirements and Translation Updates]]></title>
+			<description><![CDATA[<ul><li>raised minimum deployment target to macOS 12 <em>(sadly, this is an external requirement by Apple's Xcode developer tools)</em></li><li>updated the Chinese translations (<a href="https://github.com/newmarcel/KeepingYouAwake/issues/238">#238</a>)<ul><li><em>Thank you <a href="https://github.com/PrintNow">PrintNow</a>!</em></li></ul></li><li>updated the Japanese translations (<a href="https://github.com/newmarcel/KeepingYouAwake/pull/268">#268</a>)<ul><li><em>Thank you <a href="https://github.com/9demaio1964">9demaio1964</a>!</em></li></ul></li><li>updated the Korean translations (<a href="https://github.com/newmarcel/KeepingYouAwake/pull/245">#245</a>)<ul><li><em>Thank you <a href="https://github.com/wplong11">wplong11</a>!</em></li></ul></li><li>updated the Sparkle update framework to v2.11.0</li></ul>]]></description>
+			<pubDate>Wed, 23 Dec 2026 21:45:00 GMT</pubDate>
+			<sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+			<enclosure url="https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.9beta1/KeepingYouAwake-1.6.9beta1.zip" length="4846701" type="application/octet-stream" sparkle:version="1060900" sparkle:shortVersionString="1.6.9beta1">
+			</enclosure>
+		</item>
+		<item>
 			<title><![CDATA[Version 1.6.8: macOS 26 Tahoe App Icon]]></title>
 			<description><![CDATA[<ul><li>added a light/dark/clear app icon for macOS 26 Tahoe</li></ul>]]></description>
 			<pubDate>Fri, 12 Sep 2025 11:30:00 GMT</pubDate>
