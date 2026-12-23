@@ -182,7 +182,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "起動時にすぐにスリープを停止する"
+            "value" : "起動時にすぐにスリープを無効化する"
           }
         },
         "ko" : {

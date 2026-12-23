@@ -58,6 +58,12 @@
             "value" : "(Predefinito)"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(デフォルト)"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -278,6 +284,12 @@
             "value" : "बाहरी डिस्प्ले कनेक्ट होने पर सक्रिय करें"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外部ディスプレイを接続した時に有効化する"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -377,6 +389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Successivamente il tuo Mac andrà automaticamente in stop quando non usato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その後使用していない状態が続くと Mac は再び自動的にスリープになります。"
           }
         },
         "ko" : {
@@ -480,6 +498,12 @@
             "value" : "Consenti allo schermo di andare in stop"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスプレイをスリープ状態にする"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -579,6 +603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop consentito"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリープを許可する"
           }
         },
         "ko" : {
@@ -686,6 +716,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annulla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
           }
         },
         "ko" : {
@@ -1035,6 +1071,12 @@
             "value" : "अन्य उपयोगकर्ता खाते पर स्विच करने पर निष्क्रिय करें"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のユーザーアカウントに切り替えた時に無効化する"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1142,6 +1184,12 @@
             "value" : "Predefinito"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デフォルト"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1247,6 +1295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vuoi veramente reimposare le durate di attivazione ai valori di default?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本当に時間リスト全体をデフォルトにリセットしてよろしいですか?"
           }
         },
         "ko" : {
@@ -1481,6 +1535,12 @@
             "value" : "OK"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1568,6 +1628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop prevenuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリープモードは無効化されています。"
           }
         },
         "ko" : {
@@ -1669,6 +1735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop prevenuto per %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 間、スリープモードは無効化されています"
           }
         },
         "ko" : {
@@ -1909,6 +1981,12 @@
             "value" : "Chiudi alla scadenza della durata"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクティブ時間が終了した時にアプリを終了する"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2016,6 +2094,12 @@
             "value" : "Ripristina le durate"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクティブ時間のリセット"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2121,6 +2205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imposta predefinito: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デフォルトに設定: %@"
           }
         },
         "ko" : {
@@ -2361,6 +2451,12 @@
             "value" : "La durata inserita non è valida. Per favore riprova."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力された時間が無効です。もう一度お試しください。"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2466,6 +2562,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questa durata è già stata aggiunta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時間はすでに追加されています。"
           }
         },
         "ko" : {
@@ -2700,6 +2802,12 @@
             "value" : "Puoi comunque abilitare manualmente la modalità di stop per il tuo Mac."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac のスリープモードは手動でも有効にできます。"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2799,6 +2907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il tuo Mac andrà automaticamente in stop quando non usato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お使いの Mac は使用されていない時に自動的にスリープします。"
           }
         },
         "ko" : {
