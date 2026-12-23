@@ -1,12 +1,12 @@
 {
   "developmentRegion" : "en",
+  "project" : "KeepingYouAwake.xcodeproj",
   "targetLocale" : "ko",
   "toolInfo" : {
-    "toolBuildNumber" : "16F6",
+    "toolBuildNumber" : "27C47",
     "toolID" : "com.apple.dt.xcode",
     "toolName" : "Xcode",
-    "toolVersion" : "16.4"
+    "toolVersion" : "27.3"
   },
-  "version" : "1.0",
-  "workspace" : "KeepingYouAwake.xcworkspace"
+  "version" : "1.0"
 }
